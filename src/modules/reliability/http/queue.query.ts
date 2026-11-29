@@ -12,7 +12,8 @@ const QUEUE_REASONS: QueueReason[] = [
 
 // Parámetros de GET /v1/moderation/queue (grill de la #32, pregunta 6).
 export class QueueQueryDto {
-  // discrepancia_oficial y verificacion_comercio llegan con el corte 3.
+  // verificacion_comercio sigue en el contrato sin uso; discrepancia_oficial se retiró (enmienda de
+  // ADR-024 del 28-nov-2026).
   @IsOptional()
   @IsIn(QUEUE_REASONS, {
     message: 'debe ser apelacion, desviacion, sin_referencia, rafaga o marcado',
