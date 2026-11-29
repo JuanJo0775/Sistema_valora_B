@@ -87,4 +87,8 @@ describe('configureApp y las cabeceras de seguridad (EC-08)', () => {
   it('el navegador no adivina el tipo de contenido (nosniff)', async () => {
     expect((await headersOf('/v1/ip'))['x-content-type-options']).toBe('nosniff');
   });
+
+  it('otro sitio no puede incrustar las respuestas de la API (Cross-Origin-Resource-Policy)', async () => {
+    expect((await headersOf('/v1/ip'))['cross-origin-resource-policy']).toBe('same-origin');
+  });
 });
