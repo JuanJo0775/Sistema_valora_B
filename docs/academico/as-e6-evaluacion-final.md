@@ -52,7 +52,8 @@ Las 8 moderadas están en herramientas de desarrollo y compilación, que no van 
 Los avisos de riesgo medio del informe (CSP, integridad de subrecursos) son de `accounts.google.com`, al que ZAP llegó siguiendo esa redirección; no son de Valora y quedan fuera del alcance. Comando, con la API en `http://localhost:3000` y desde la raíz del backend:
 
 ```bash
-docker run --rm -v "$PWD/docs:/zap/wrk" ghcr.io/zaproxy/zaproxy:stable \n  zap-api-scan.py -t /zap/wrk/openapi.yaml -f openapi -O http://host.docker.internal:3000 -r zap-informe.html
+docker run --rm -v "$PWD/docs:/zap/wrk" ghcr.io/zaproxy/zaproxy:stable \
+  zap-api-scan.py -t /zap/wrk/openapi.yaml -f openapi -O http://host.docker.internal:3000 -r zap-informe.html
 ```
 
 ## 3. Riesgos, puntos de sensibilidad y trade-offs
