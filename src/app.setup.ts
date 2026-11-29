@@ -22,6 +22,12 @@ export function configureApp(app: INestApplication): void {
   (app as NestExpressApplication).useBodyParser('text', { type: 'text/csv', limit: '1mb' });
   // EC-08 (escaneo ZAP, AS-E6): no se anuncia el servidor.
   (app as NestExpressApplication).disable('x-powered-by');
+  (app as NestExpressApplication).use(
+    (_req: unknown, res: { setHeader(name: string, value: string): void }, next: () => void) => {
+      res.setHeader('X-Content-Type-Options', 'nosniff');
+      next();
+    },
+  );
   app.setGlobalPrefix(API_PREFIX);
   app.useGlobalPipes(createValidationPipe());
   app.useGlobalFilters(new ErrorFilter(app.get(HttpAdapterHost)));
