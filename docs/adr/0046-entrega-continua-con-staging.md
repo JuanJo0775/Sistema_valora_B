@@ -26,7 +26,7 @@ Al 29-nov-2026 había CI (calidad, pruebas, SonarQube) y despliegue a producció
 
 | Alternativa | Ventajas | Desventajas |
 |---|---|---|
-| D. Rama de Neon `staging` con una base propia y vacía `valora_staging` | Mismo proyecto y mismo Terraform; staging nunca lee datos personales; se reconstruye con las migraciones | La rama nace como copia de `main`, así que la base de producción existe dentro de ella aunque la aplicación no la use; comparte la cuota de cómputo |
+| D. Rama de Neon `staging` con una base propia y vacía `valora_staging` | Mismo proyecto y mismo Terraform; staging nunca lee datos personales; se reconstruye con las migraciones | Comparte la cuota de cómputo; la rama debe crearse copiando solo el esquema para no llevar datos de producción |
 | E. Rama de Neon usando la copia de la base de producción | Datos realistas | Trata datos personales en un entorno de prueba; podría enviar avisos a personas reales |
 | F. Proyecto de Neon aparte | Aislamiento completo, sin copia | Otro proyecto que administrar y otro bloque de Terraform |
 
@@ -40,6 +40,8 @@ Al 29-nov-2026 había CI (calidad, pruebas, SonarQube) y despliegue a producció
 ## Decisión
 
 Se adoptan **A, D y G**.
+
+La rama `staging` se creó el 29-nov-2026 desde la consola de Neon con «Branch schema only».
 
 1. La CI tiene el job `Imagen`: construye el `Dockerfile` y lo analiza con Trivy. Falla con cualquier hallazgo **CRITICAL o HIGH con corrección disponible**. Las acciones van fijadas por SHA. Debe ser un check requerido en `dev` y `main`.
 2. Cada push a `dev` ejecuta `staging.yml`: migra `valora_staging`, dispara el Deploy Hook de Render con el commit de la corrida, espera a que `/v1/health` sirva ese commit y corre la prueba de humo de solo lectura. El entorno `staging` de GitHub no pide aprobación.

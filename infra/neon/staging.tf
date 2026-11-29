@@ -1,6 +1,10 @@
 # Staging (ADR-046): una rama de Neon con su propio cómputo y una base vacía. La API de staging usa solo
-# valora_staging, que se llena con las migraciones. La rama nace como copia de main, así que la base de
-# producción también existe dentro de ella: nadie debe conectar staging a esa base (staging.yml lo impide).
+# valora_staging, que se llena con las migraciones.
+#
+# La rama se creó el 29-nov-2026 desde la consola con «Branch schema only», para no copiar datos de
+# producción, y este archivo no declara esa opción: antes de un apply hay que importar los tres recursos
+# (si no, falla por nombre repetido o crearía una rama con los datos). Tras importar, `terraform plan` no
+# debe proponer reemplazos.
 resource "neon_branch" "staging" {
   project_id = neon_project.valora.id
   name       = "staging"
