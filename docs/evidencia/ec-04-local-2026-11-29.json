@@ -1,0 +1,148 @@
+{
+  "entorno": {
+    "tipo": "local",
+    "api": "pnpm dev (NestJS en modo vigilancia), rama dev entre 8830ceb y 6646d03",
+    "base": "PostgreSQL 17 + PostGIS local (valora_dev, semilla)",
+    "generador": "k6 0.54.0 en Docker (grafana/k6) en el mismo equipo",
+    "equipo": "12 hilos, 8 GB de RAM",
+    "calentamiento": "30 s con 5 usuarios"
+  },
+  "corridas": [
+    {
+      "fecha": "2026-11-29T15:56:48.404Z",
+      "escenario": {
+        "usuariosVirtuales": 50,
+        "duracion": "2m",
+        "rampaSubida": "1m"
+      },
+      "meta": {
+        "p95Ms": 2000,
+        "tasaErrorMax": 0.01
+      },
+      "latenciaMs": {
+        "p50": 9.707181,
+        "p90": 22.793609600000007,
+        "p95": 30.13540069999998,
+        "p99": 53.150465479999895,
+        "promedio": 12.886586546265608,
+        "maximo": 101.003694
+      },
+      "tasaError": 0,
+      "totalPeticiones": 3923,
+      "peticionesPorSegundo": 20.117948717948718,
+      "errores": {
+        "http429": 0,
+        "http5xx": 0,
+        "tiempoAgotado": 0,
+        "otros4xx": 0
+      },
+      "umbrales": {
+        "http_req_duration{escenario:carga}": true,
+        "http_reqs{escenario:carga}": true,
+        "http_req_failed{escenario:carga}": true
+      }
+    },
+    {
+      "fecha": "2026-11-29T16:00:38.691Z",
+      "escenario": {
+        "usuariosVirtuales": 100,
+        "duracion": "2m",
+        "rampaSubida": "1m"
+      },
+      "meta": {
+        "p95Ms": 2000,
+        "tasaErrorMax": 0.01
+      },
+      "latenciaMs": {
+        "p50": 9.872214,
+        "p90": 30.697743799999994,
+        "p95": 49.28906239999996,
+        "p99": 268.9362919799956,
+        "promedio": 22.26132808274711,
+        "maximo": 1669.701098
+      },
+      "tasaError": 0,
+      "totalPeticiones": 7819,
+      "peticionesPorSegundo": 40.0974358974359,
+      "errores": {
+        "http429": 0,
+        "http5xx": 0,
+        "tiempoAgotado": 0,
+        "otros4xx": 0
+      },
+      "umbrales": {
+        "http_req_duration{escenario:carga}": true,
+        "http_reqs{escenario:carga}": true,
+        "http_req_failed{escenario:carga}": true
+      }
+    },
+    {
+      "fecha": "2026-11-29T16:04:27.756Z",
+      "escenario": {
+        "usuariosVirtuales": 200,
+        "duracion": "2m",
+        "rampaSubida": "1m"
+      },
+      "meta": {
+        "p95Ms": 2000,
+        "tasaErrorMax": 0.01
+      },
+      "latenciaMs": {
+        "p50": 11.724457,
+        "p90": 48.4808024,
+        "p95": 122.49801369999989,
+        "p99": 1958.5749978599997,
+        "promedio": 75.84177828084262,
+        "maximo": 6835.970047
+      },
+      "tasaError": 0,
+      "totalPeticiones": 15247,
+      "peticionesPorSegundo": 78.18974358974359,
+      "errores": {
+        "http429": 0,
+        "http5xx": 0,
+        "tiempoAgotado": 0,
+        "otros4xx": 0
+      },
+      "umbrales": {
+        "http_reqs{escenario:carga}": true,
+        "http_req_duration{escenario:carga}": true,
+        "http_req_failed{escenario:carga}": true
+      }
+    },
+    {
+      "fecha": "2026-11-29T16:16:17.309Z",
+      "escenario": {
+        "usuariosVirtuales": 500,
+        "duracion": "10m",
+        "rampaSubida": "1m"
+      },
+      "meta": {
+        "p95Ms": 2000,
+        "tasaErrorMax": 0.01
+      },
+      "latenciaMs": {
+        "p50": 923.243007,
+        "p90": 3404.2894142000005,
+        "p95": 4784.67802485,
+        "p99": 6266.367357160005,
+        "promedio": 1598.1538762063149,
+        "maximo": 11433.090847
+      },
+      "tasaError": 0,
+      "totalPeticiones": 88738,
+      "peticionesPorSegundo": 131.46370370370371,
+      "errores": {
+        "http429": 0,
+        "http5xx": 0,
+        "tiempoAgotado": 0,
+        "otros4xx": 0
+      },
+      "umbrales": {
+        "http_req_duration{escenario:carga}": false,
+        "http_reqs{escenario:carga}": true,
+        "http_req_failed{escenario:carga}": true
+      }
+    }
+  ]
+}
