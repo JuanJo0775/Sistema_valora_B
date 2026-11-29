@@ -60,3 +60,9 @@ La tabla de §2 conserva la fotografía histórica de la lectura del 16-nov-2026
 | A6 — ADR-004, 006, 008, 009, 013 y 016 | Aceptados en Notion y en sus archivos individuales; también figuran en la tabla de `DECISIONS.md` | Resuelta; las brechas de medición o validación no revierten por sí solas el estado de decisión |
 
 El estado global consultado en Notion es 39 Aceptados y 2 Propuestos (ADR-023 y ADR-024), sobre 41 registros. Esta conciliación actualiza los estados, no reescribe las fechas ni convierte las brechas de calidad en verificaciones cumplidas. Las demás entradas de la tabla histórica se mantienen fuera del alcance de esta corrección.
+
+## 5. Cierre de contradicciones ADR verificadas en main — 28-nov-2026
+
+La revisión documental confirma en Notion 39 ADR Aceptados y 2 Propuestos. ADR-025 a ADR-028 fueron aceptados tras la reunión con el docente confirmada por el equipo, con fecha exacta no informada; ADR-036 (correo de bienvenida en backend) se acepta con pruebas de implementación; ADR-041/042 se aceptan con evidencia del retiro del piloto, la revisión firmada de la semilla y la arquitectura apagada hasta autorización escrita. ADR-023 y ADR-024 siguen Propuestos por las brechas específicas descritas en `docs/adr/0023` y `docs/adr/0024`.
+
+Las entradas históricas de esta página no se borran: reflejan la fecha en que se redactaron. Para el estado vigente consultar `docs/DECISIONS.md` y las fichas ADR. La reunión no cambió las decisiones planeadas; no se asigna una fecha no proporcionada.
