@@ -32,6 +32,8 @@ Los nombres son límites lógicos propuestos para organizar el trabajo. Los deta
 6. Los datos personales del reportante se separan de los datos públicos del reporte.
 7. Los reportes se conservan como historial; la moderación cambia su estado, no los borra.
 8. Ningún módulo importa `notifications` (ADR-044): se alimenta de los eventos del outbox y solo `AppModule` lo registra. Lo comprueba dependency-cruiser con la regla `nadie-conoce-notifications`.
+9. El núcleo (`pricing`, `reliability`, `comparison`) nunca importa `commerce` (EC-05). Se entera de lo comercial solo por eventos del outbox. Lo comprueba dependency-cruiser con la regla `nucleo-no-conoce-commerce`.
+10. El resumen de pendientes de moderación (`src/moderation/`) vive fuera de `src/modules` porque suma colas de varios módulos, incluido `commerce`, que el núcleo no puede conocer. Es una capa de composición, como `AppModule`: no es parte del núcleo, solo importa por los `index.ts` y ningún módulo la importa.
 
 ## Flujo de un precio reportado (issue #31)
 
