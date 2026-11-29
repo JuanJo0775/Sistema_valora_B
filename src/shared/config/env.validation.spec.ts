@@ -292,6 +292,20 @@ describe('validateEnv con los avisos push (ADR-044, ADR-045)', () => {
     expect(() => validateEnv({ ...conWebpush, VAPID_SUBJECT: subject })).toThrow(/VAPID_SUBJECT/);
   });
 
+  it.each([
+    'mailto:',
+    'mailto:@humboldt.edu.co',
+    'mailto:avisos@',
+    'mailto:avisos@humboldt',
+    'mailto:avisos@humboldt.',
+    'mailto:avisos@.co',
+    'mailto:avisos@humboldt@edu.co',
+    'mailto:avi sos@humboldt.edu.co',
+    'mailto:avisos@humboldt.edu .co',
+  ])('rechaza un correo mal formado (%s)', (subject) => {
+    expect(() => validateEnv({ ...conWebpush, VAPID_SUBJECT: subject })).toThrow(/VAPID_SUBJECT/);
+  });
+
   it('acepta un correo institucional o la dirección del sitio', () => {
     expect(
       validateEnv({ ...conWebpush, VAPID_SUBJECT: 'mailto:avisos@humboldt.edu.co' }).VAPID_SUBJECT,
