@@ -43,7 +43,7 @@ El artículo se organiza así: la sección 2 presenta la arquitectura y sus deci
 | Ahorro de ancho de banda: compresión y caché pública corta (ADR-031) | La API se suspendió el 17-nov por superar 5 GB de salida | Eficiencia de desempeño, costo |
 | Módulo comercial con avisos y verificación (ADR-023 a ADR-027, ADR-043 a ADR-045) | Precios oficiales y discrepancias | Funcionalidad, confianza |
 
-Al 29-nov-2026 la base de ADR tiene 45 registros: 43 Aceptados y 2 Propuestos (ADR-023 y ADR-024). Notion y el repositorio coinciden desde el 29-nov-2026: ADR-037 a ADR-040 se aceptan con su evidencia de implementación y pruebas, registrada en cada ADR. El ADR-046 (entrega continua), aceptado ese mismo día en el repositorio, falta registrarlo en Notion.
+Al 29-nov-2026 la base de ADR tiene 46 registros, todos Aceptados, cada uno con su fecha de aceptación. Notion y el repositorio coinciden desde ese día: ADR-037 a ADR-040 se aceptan con su evidencia de implementación y pruebas, y ADR-023, ADR-024 y ADR-046 se aceptaron el 29-nov con la evidencia registrada en cada ADR (con los límites que cada uno declara).
 
 ### 3. Evaluación frente a los escenarios de calidad
 
@@ -67,7 +67,7 @@ El Anexo 1 pidió elegir una opción por bloque y aplicarla con su mínimo exigi
 
 | Opción | Estado | Evidencia principal | Brecha principal |
 | --- | --- | --- | --- |
-| A1 Canasta comparada | Cumple casi todo el mínimo | ADR-034 y ADR-035; reparto exacto en 1, 2 o 3 tiendas; al menos 82 pruebas unitarias en cuatro archivos de `features/plan` y `basket` | Sin tope de 20 productos verificado; EC-07 del Anexo sin medir en producción por los límites de los planes gratuitos de Render y Vercel (ADR-031) |
+| A1 Canasta comparada | Cumple el mínimo | ADR-034 y ADR-035; reparto exacto en 1, 2 o 3 tiendas; al menos 82 pruebas unitarias en cuatro archivos de `features/plan` y `basket` | EC-07 del Anexo sin medir en producción por los límites de los planes gratuitos de Render y Vercel (ADR-031) |
 | A4 Registro sin conexión | Cumple | EC-07 de Valora: 50 de 50, 0 duplicados, p95 0,8 s | Construida en el Corte 2; segundo plano en iPhone sin probar |
 | B2 Entrega continua | Cumple el mínimo (29-nov) | CI con quality gate y escaneo de la imagen (Trivy); staging automático con prueba de humo; aprobación manual a producción; reversa documentada; ADR-046; EC-12: 2 de 2 cambios defectuosos bloqueados y un cambio válido en staging en 63 s; reversa en 24 s | Una sola medida de cada tiempo; reversa de producción sin medir |
 | B3 Integración externa | No alcanza el mínimo | Carga oficial por archivo (ADR-027), SIPSA como referencia aparte, VTEX evaluada y cerrada (ADR-041) | Sin fuente externa autorizada (términos legales de los comercios, sin API pública; ADR-041) no hubo ingesta ni Circuit Breaker; tampoco gateway, credenciales por comercio ni vista ArchiMate |

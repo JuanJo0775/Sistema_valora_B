@@ -1,7 +1,8 @@
 # ADR-046: Entrega continua con escaneo de la imagen y staging automático
 
-- **Estado:** Aceptado (29-nov-2026, con la evidencia de `docs/evidencia/EC-12.md`). `PENDIENTE (equipo)`: registrarlo en la base ADRs de Notion.
+- **Estado:** Aceptado (29-nov-2026, con la evidencia de `docs/evidencia/EC-12.md`). Registrado en la base ADRs de Notion.
 - **Fecha:** 2026-11-29
+- **Fecha de aceptación:** 2026-11-29
 - **Responsables:** integrante que dirige el despliegue, quien lo aceptó el 29-nov-2026.
 - **Escenarios relacionados:** EC-12 del Anexo 1 (bloqueo del pipeline y llegada a staging)
 - **Requisitos relacionados:** RNF-009; ADR-012 (despliegue en Render, Neon y Vercel), ADR-031 (ancho de banda)

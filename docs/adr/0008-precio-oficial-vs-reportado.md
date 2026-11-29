@@ -3,6 +3,7 @@
 - **Estado:** Aceptado
 - **Completado por:** ADR-024 (26-nov-2026): dónde vive la regla (dominio puro), quién la aplica (`comparison`, al leer), qué valor entra al orden con discrepancia (la mediana de los reportes que corroboran) y qué pasa al reconfirmar.
 - **Fecha:** 2026-11-21
+- **Fecha de aceptación:** 2026-11-21 (fecha de la decisión registrada en la base ADRs de Notion)
 - **Responsables:** PENDIENTE (equipo): la fuente no indica quién elaboró o revisó este ADR
 - **Escenarios relacionados:** EC-02, EC-03, EC-05
 - **Requisitos relacionados:** en Notion hay 4 relaciones con RF y 2 con RNF; la extracción trae solo las URL de las páginas, no sus identificadores RF/RNF. PENDIENTE (equipo): listar los RF/RNF

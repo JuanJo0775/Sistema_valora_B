@@ -3,6 +3,7 @@
 - **Estado:** Aceptado
 - **Precisado por:** ADR-027 (26-nov-2026): la carga por archivo es un CSV con código de barras, se procesa al momento (`200`, máximo 1.000 filas) e informa cada fila.
 - **Fecha:** 2026-11-21
+- **Fecha de aceptación:** 2026-11-21 (fecha de la decisión registrada en la base ADRs de Notion)
 - **Responsables:** PENDIENTE (equipo): la fuente no indica quién elaboró o revisó este ADR
 - **Escenarios relacionados:** EC-02, EC-05
 - **Requisitos relacionados:** en Notion hay 2 relaciones con RF y 2 con RNF; la extracción trae solo las URL de las páginas, no sus identificadores RF/RNF. PENDIENTE (equipo): listar los RF/RNF

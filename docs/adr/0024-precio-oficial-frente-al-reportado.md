@@ -1,7 +1,8 @@
 # ADR-024: Precio oficial frente al reportado: regla pura, mediana corroborada y aplicada al leer
 
-- **Estado:** Propuesto
+- **Estado:** Aceptado
 - **Fecha:** 2026-11-26 (grill del 21-nov-2026 y precisiones al construir B4 y B9 el 22-nov; ajustado al código)
+- **Fecha de aceptación:** 2026-11-29
 - **Responsables:** equipo de backend; la aceptación la decide el equipo. No hay constancia en el repositorio de la validación con el docente del 23-nov.
 - **Escenarios relacionados:** EC-02, EC-03, EC-05, EC-06
 - **Requisitos relacionados:** RF-018 (RN1 a RN5), RF-015 (RN5). Completa ADR-008.
@@ -63,3 +64,12 @@ RF-018 RN4 decía que un reporte aislado, o de reputación baja, que contradice 
 - Código: `src/modules/comparison/application/official-resolution.ts`, `official-discrepancies.ts`.
 - Documentos: `docs/decisiones/epic-8-modulo-comercial/grill.md` (D1). ADR-005, ADR-008, ADR-009.
 - Issues / PRs: B#204 (comparación con oficial), B#209 (avisos), B#210 (este registro).
+
+## Aceptación y evidencia — 29-nov-2026
+
+Aceptado el 29-nov-2026 por decisión del equipo (a petición de Juan), con esta evidencia:
+
+- **Construido:** la regla vive en `src/domain/official-vs-reported.ts` y `comparison` la aplica al leer.
+- **Verificado:** el objeto `discrepancy` se valida contra el contrato en modo estricto (`test/integration/comparison-official-http.spec.ts`).
+- **Enmienda del 28-nov-2026** (PR B#301 y F#244): se retiró `discrepancia_oficial` de los motivos de la cola y se ajustó RF-018 RN4.
+- Sin límites añadidos a los ya descritos en las consecuencias.

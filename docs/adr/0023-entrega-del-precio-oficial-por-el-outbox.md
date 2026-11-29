@@ -1,7 +1,8 @@
 # ADR-023: Entrega del precio oficial a la lectura por el outbox, atómica con la publicación y diferida
 
-- **Estado:** Propuesto
+- **Estado:** Aceptado
 - **Fecha:** 2026-11-26 (borrador de AS-E4 del 16-nov-2026; ajustado al código construido en B#203)
+- **Fecha de aceptación:** 2026-11-29
 - **Responsables:** equipo de backend; la aceptación la decide el equipo. No hay constancia en el repositorio de la validación con el docente del 23-nov.
 - **Escenarios relacionados:** EC-02 (actualización de un precio oficial), EC-05 (el núcleo no conoce `commerce`), EC-04
 - **Requisitos relacionados:** RF-016 (RN2), RNF-002. Ajusta ADR-004 y el punto 6 de ADR-015.
@@ -48,3 +49,11 @@ RNF-002 pide que el precio oficial anterior deje de verse como vigente en 5 minu
 - Notion: AS-E4 (sección 6.2, borrador de ADR-023).
 - Código: `src/modules/commerce/application/publish-official-price.ts`, `src/modules/comparison/infrastructure/official-price-handlers.ts`.
 - Issues / PRs: B#203 (precios oficiales), B#210 (este registro). ADR-004, ADR-015.
+
+## Aceptación y evidencia — 29-nov-2026
+
+Aceptado el 29-nov-2026 por decisión del equipo (a petición de Juan), con esta evidencia:
+
+- **Construido:** `commerce` publica `OfficialPricePublished`, `OfficialPricesReconfirmed` y `OfficialPriceWithdrawn` con `outbox.publish(tx, …)` en la misma transacción; `comparison` los recibe por el repartidor y mantiene `official_prices` con upsert idempotente. El núcleo no importa `commerce` (EC-05).
+- **Medido (EC-02 / RNF-002, 28-nov-2026):** 50 de 50 cambios de precio oficial visibles en la comparación; máximo 4,9 s frente a la meta de 5 min (`test/integration/ec02-official-price-propagation.spec.ts`, PR B#300; `docs/evidencia/EC-02.md`).
+- **Límite aceptado de forma expresa:** el precio nuevo se ve en segundos, no en la misma operación, y un evento que agota sus 5 reintentos deja visible el precio anterior sin límite de tiempo. Es un riesgo conocido, no resuelto. No se midió la caché del CDN de producción (hasta unos 90 s más) ni el despliegue en Render.

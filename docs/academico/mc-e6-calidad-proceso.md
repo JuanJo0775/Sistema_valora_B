@@ -19,7 +19,7 @@ Al cierre del 29-nov el backend tiene 1.688 y el frontend 864 commits sin fusió
 
 **Ritmo del backend (commits por día):** picos del 11 al 15-nov (193, 184, 216 y 199) y del 21 al 22-nov (192 y 145), con días de 6 a 20 commits entre ellos. Coinciden con el cierre del Corte 2 y con el arranque del módulo comercial.
 
-**Otros hechos:** 45 ADR (43 Aceptados y 2 Propuestos al 29-nov-2026); contrato OpenAPI primero; CI con Pruebas, Calidad y SonarQube obligatorios para mezclar en `dev` y `main` desde el 11-nov; 10 incidencias registradas en MC-E5, 8 cerradas.
+**Otros hechos:** 46 ADR, todos Aceptados al 29-nov-2026, con fecha de aceptación y evidencia en cada ficha; contrato OpenAPI primero; CI con Pruebas, Calidad y SonarQube obligatorios para mezclar en `dev` y `main` desde el 11-nov; 10 incidencias registradas en MC-E5, 8 cerradas.
 
 ## 2. Referencia conceptual: CMMI V3.0, con la escala de ISO/IEC 33020
 
@@ -29,7 +29,7 @@ Se usa CMMI V3.0 por sus áreas de práctica y la escala de capacidad de ISO/IEC
 | --- | --- | --- |
 | Gestión de la configuración (CM) | Ramas por tarea, PR hacia `dev`, `main` solo por release, etiquetas, merge commit sin squash, reglas de protección | Gestionado (nivel 2): definido por escrito y aplicado en casi 400 PR |
 | Verificación y validación (VV) | TDD con commits rojo y verde separados (1.022 `test`), cobertura con umbral, pruebas de contrato y de extremo a extremo, prueba de humo | Gestionado, en camino a establecido; hubo pruebas inestables (3 incidencias) |
-| Análisis de decisiones (DAR) | 45 ADR con alternativas y consecuencias; enmiendas cuando el código cambió una decisión (ADR-024) | Establecido (nivel 3) |
+| Análisis de decisiones (DAR) | 46 ADR con alternativas, consecuencias, fecha de aceptación y evidencia; enmiendas cuando el código cambió una decisión (ADR-024) | Establecido (nivel 3) |
 | Desarrollo y gestión de requisitos (RDM) | RF, RNF y EC-01 a EC-09 en Notion; contrato primero | Gestionado: hubo desfases entre Notion y el repositorio |
 | Aseguramiento de la calidad del proceso (PQA) | Reglas verificadas por la CI (lint, `depcheck`, sin pruebas saltadas) | Gestionado: lo que la CI verifica se cumple; la revisión entre pares es opcional |
 | Revisión entre pares (PR) | La revisión de otro integrante es opcional | Realizado (nivel 1) |

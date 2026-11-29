@@ -2,6 +2,7 @@
 
 - **Estado:** Aceptado (decisión del equipo, registrada el 23-nov-2026)
 - **Fecha:** 2026-11-18
+- **Fecha de aceptación:** 2026-11-18 (fecha de la decisión registrada en la base ADRs de Notion)
 - **Responsables:** integrante que dirige el backend; revisado por el equipo.
 - **Escenarios relacionados:** EC-04 (rendimiento), EC-08 (privacidad)
 - **Requisitos relacionados:** RNF-004, RNF-011; ADR-012 (despliegue en Render, Neon y Vercel)

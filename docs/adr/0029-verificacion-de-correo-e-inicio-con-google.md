@@ -2,6 +2,7 @@
 
 - **Estado:** Aceptado (17-nov-2026), a petición del equipo
 - **Fecha:** 2026-11-17
+- **Fecha de aceptación:** 2026-11-17 (fecha de la decisión registrada en la base ADRs de Notion)
 - **Responsables:** integrante que dirige el backend; pendiente de revisión del equipo. Redactado con apoyo de IA (Claude Code).
 - **Escenarios relacionados:** EC-03 (reportes maliciosos), EC-08 (privacidad), EC-05 (el núcleo se extiende sin rediseño)
 - **Requisitos relacionados:** RF-001 (registro), RF-002 (roles), RNF-007, RNF-010; ADR-013, ADR-014

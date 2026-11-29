@@ -3,6 +3,7 @@
 - **Estado:** Aceptado
 - **Precisado por:** ADR-023 (26-nov-2026): el precio oficial llega a `comparison.official_prices` por el outbox, de forma diferida y atómica con la publicación. La actualización síncrona que este ADR describe para el oficial no se construyó así; ver ADR-023.
 - **Fecha:** 2026-11-12
+- **Fecha de aceptación:** 2026-11-12 (fecha de la decisión registrada en la base ADRs de Notion)
 - **Responsables:** PENDIENTE (equipo): la fuente no indica quién elaboró o revisó este ADR
 - **Escenarios relacionados:** EC-02, EC-04
 - **Requisitos relacionados:** RF-008, RF-009, RF-010, RF-016; RNF-002, RNF-004, RNF-011

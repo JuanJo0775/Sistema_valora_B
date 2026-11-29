@@ -2,6 +2,7 @@
 
 - **Estado:** Aceptado
 - **Fecha:** 2026-11-11
+- **Fecha de aceptación:** 2026-11-11 (fecha de la decisión registrada en la base ADRs de Notion)
 - **Responsables:** integrante que dirige el backend; pendiente de revisión del equipo. Redactado con apoyo de IA (Claude Code).
 - **Escenarios relacionados:** EC-03 (integridad), EC-05 (límites de módulo)
 - **Requisitos relacionados:** ADR-003, ADR-001, ADR-018, ADR-015
