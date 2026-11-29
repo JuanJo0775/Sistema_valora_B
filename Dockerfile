@@ -20,6 +20,13 @@ FROM base AS deps
 RUN pnpm install --frozen-lockfile --prod --ignore-scripts
 
 FROM node:22-slim AS runtime
+# Parches de Debian publicados después de la imagen base (job Imagen de la CI, ADR-046). Se quitan npm y
+# corepack: la API solo ejecuta node, y las dependencias de npm traen vulnerabilidades propias.
+RUN apt-get update \
+  && apt-get upgrade --yes --no-install-recommends \
+  && rm -rf /var/lib/apt/lists/* \
+  && rm -rf /usr/local/lib/node_modules /opt/yarn-* \
+  && cd /usr/local/bin && rm -f npm npx corepack yarn yarnpkg pnpm pnpx
 ENV NODE_ENV=production
 WORKDIR /app
 COPY package.json ./

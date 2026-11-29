@@ -2,6 +2,7 @@
 
 - **Estado:** Aceptado (confirmación del equipo: 2026-11-28; reunión con el docente realizada, fecha no informada)
 - **Fecha:** 2026-11-26 (grill del 21-nov-2026, D7; ajustado al código construido en B5)
+- **Fecha de aceptación:** 2026-11-26 (fecha de la decisión registrada en la base ADRs de Notion)
 - **Responsables:** equipo de backend; revisión con el docente confirmada por el equipo, sin cambios a la decisión (fecha de reunión no informada).
 - **Escenarios relacionados:** EC-02, EC-05
 - **Requisitos relacionados:** RF-016 (RN4 y los escenarios «Carga por archivo con errores» y «Comercio sin POS»), RNF-014. Ajusta ADR-016 y el contrato (`202` pasa a `200`). Relacionado con ADR-037.

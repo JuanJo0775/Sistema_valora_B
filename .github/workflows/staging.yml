@@ -1,0 +1,84 @@
+name: Staging
+
+# ADR-046 (Anexo 1, opción B2): cada cambio que entra a dev se despliega solo en staging. Mismo camino que
+# producción (migrar, disparar Render, esperar la versión, prueba de humo), sin aprobación manual.
+# El cambio ya pasó los checks obligatorios del pull request antes de entrar a dev.
+on:
+  push:
+    branches: [dev]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Un despliegue a la vez; uno nuevo no cancela al que está aplicando migraciones.
+concurrency:
+  group: despliegue-staging
+  cancel-in-progress: false
+
+jobs:
+  desplegar:
+    name: Migrar y desplegar en staging
+    if: github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-latest
+    # 15 minutos es la medida de EC-12: si no llega a staging en ese tiempo, la corrida falla.
+    timeout-minutes: 15
+    environment: staging
+    steps:
+      - uses: actions/checkout@v4
+
+      # Falla con un mensaje claro si el entorno está sin configurar, y nunca migra una base que no sea
+      # la de staging. No imprime ningún valor.
+      - name: Comprobar la configuración de staging
+        run: |
+          faltan=''
+          [ -n "$DATABASE_URL" ] || faltan="$faltan NEON_DATABASE_URL_STAGING"
+          [ -n "$HOOK" ] || faltan="$faltan RENDER_DEPLOY_HOOK_URL_STAGING"
+          [ -n "$API_URL" ] || faltan="$faltan API_URL"
+          if [ -n "$faltan" ]; then
+            echo "Faltan en el entorno staging:$faltan. Ver docs/despliegue-staging-pendientes.md." >&2
+            exit 1
+          fi
+          base="${DATABASE_URL%%\?*}"
+          if [ "${base##*/}" != 'valora_staging' ]; then
+            echo "NEON_DATABASE_URL_STAGING no apunta a la base valora_staging: no se migra." >&2
+            exit 1
+          fi
+        env:
+          DATABASE_URL: ${{ secrets.NEON_DATABASE_URL_STAGING }}
+          HOOK: ${{ secrets.RENDER_DEPLOY_HOOK_URL_STAGING }}
+          API_URL: ${{ vars.API_URL }}
+
+      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Instalar dependencias
+        run: pnpm install --frozen-lockfile
+
+      - name: Aplicar migraciones en la base de staging
+        run: pnpm db:migrate
+        env:
+          DATABASE_URL: ${{ secrets.NEON_DATABASE_URL_STAGING }}
+
+      # ref: Render despliega el commit de esta corrida aunque dev ya haya avanzado.
+      - name: Disparar el despliegue en Render
+        run: |
+          separador='?'
+          case "$HOOK" in *\?*) separador='&' ;; esac
+          curl --fail --silent --show-error --output /dev/null --request POST "${HOOK}${separador}ref=${GITHUB_SHA}"
+        env:
+          HOOK: ${{ secrets.RENDER_DEPLOY_HOOK_URL_STAGING }}
+
+      - name: Esperar a que Render sirva esta versión
+        run: bash .github/scripts/esperar-version.sh
+        env:
+          API_URL: ${{ vars.API_URL }}
+
+      - name: Prueba de humo de solo lectura
+        run: bash .github/scripts/prueba-humo.sh "$API_URL"
+        env:
+          API_URL: ${{ vars.API_URL }}

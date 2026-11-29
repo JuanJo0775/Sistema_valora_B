@@ -3,6 +3,7 @@
 - **Estado:** Aceptado (17-nov-2026; propuesto el 16-nov-2026)
 - **Sin cambios por ADR-025 (26-nov-2026):** la verificación de comercios por presencia no guarda documentos, así que no hace falta un bucket privado para evidencias.
 - **Fecha:** 2026-11-17
+- **Fecha de aceptación:** 2026-11-17 (fecha de la decisión registrada en la base ADRs de Notion)
 - **Responsables:** integrante que dirige el backend; pendiente de revisión del equipo. Redactado con apoyo de IA (Claude Code).
 - **Escenarios relacionados:** EC-01 (reconocer el producto), EC-08 (privacidad)
 - **Requisitos relacionados:** RF-003; ADR-012 (despliegue), ADR-020 (imágenes)

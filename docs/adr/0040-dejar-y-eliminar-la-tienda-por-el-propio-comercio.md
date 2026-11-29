@@ -1,7 +1,8 @@
 # ADR-040: El comercio puede dejar su tienda y eliminar la que creó
 
-- **Estado:** Propuesto
+- **Estado:** Aceptado (decisión del equipo; evidencia en la sección «Aceptación y evidencia — 29-nov-2026»)
 - **Fecha:** 2026-11-24
+- **Fecha de aceptación:** 2026-11-24 (fecha de la decisión registrada en la base ADRs de Notion)
 - **Responsables:** integrante que dirige el backend; pendiente de revisión del equipo.
 - **Escenarios relacionados:** EC-08 (privacidad), EC-05 (el núcleo no depende de commerce)
 - **Requisitos relacionados:** RF-015 (registro del comercio), RF-016 (precios oficiales), RF-005 RN7 (tiendas propuestas), D3 del grill del módulo comercial (`docs/decisiones/epic-8-modulo-comercial/`), ADR-015 (outbox), ADR-021 (esquema por módulo), ADR-032 (eliminación de la cuenta), ADR-038 (tiendas de cadena)
@@ -45,3 +46,14 @@ Hasta ahora el modelo no guardaba quién creó una tienda de forma utilizable: l
 - **Pendientes de moderación sobre una tienda retirada** (reportes en revisión, correcciones de nombre o ubicación) siguen en sus colas; decidirlos no vuelve visible la tienda.
 - **Lectores que filtran por tienda.** Toda lectura pública nueva de tiendas debe pasar por la interfaz de `establishments`, que excluye las retiradas.
 - **Eliminar la cuenta (H35).** Sigue igual: no retira la tienda del mapa. El aviso en la pantalla es trabajo del frontend, que puede sugerir antes dejar o eliminar la tienda.
+
+
+## Aceptación y evidencia — 29-nov-2026
+
+Este ADR figuraba «Propuesto» en el repositorio y «Aceptado» en la base ADRs de Notion. El equipo pidió sincronizarlos, y **se acepta con la evidencia que sigue, no por trámite**. La fecha original del ADR (24-nov-2026) se conserva; la fecha de la aceptación formal no consta en el repositorio y se deja a confirmar por el equipo.
+
+- **Implementación:** `POST /v1/commerce/me/leave` (`leave-establishment.ts`, `merchant-departures.ts`), `DELETE /v1/commerce/establishment` (`delete-my-establishment.ts`), `canDeleteEstablishment` en `GET /v1/commerce/me` y la migración 0050 (`created_establishment`, `status` y `retired_at`).
+- **Pruebas:** `leave-establishment.spec.ts`, `delete-my-establishment.spec.ts`, `merchant-profile.spec.ts` y la integración `test/integration/commerce-leave-http.spec.ts`.
+- **Commits:** `fc7606e2` (ADR y contrato del 24-nov) y los PR de la implementación.
+- **CI:** las pruebas del backend (1.932 al 29-nov-2026) pasan en la CI de `dev`, y el cambio llegó a `main` en el release v0.13.0 con el workflow «Despliegue» y la prueba de humo en verde (AS-E5).
+- **Límites declarados:** Se mantienen sus consecuencias negativas: consistencia eventual unos instantes, eliminar no pide permiso a moderación, las tiendas anteriores a la migración solo se pueden dejar y una propuesta pendiente no se retira al dejarla. La aceptación cubre la decisión y su implementación probada; no afirma que sus brechas estén resueltas.

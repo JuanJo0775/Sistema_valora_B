@@ -2,6 +2,7 @@
 
 - **Estado:** Aceptado
 - **Fecha:** 2026-11-25
+- **Fecha de aceptación:** 2026-11-25 (fecha de la decisión registrada en la base ADRs de Notion)
 - **Responsables:** equipo de backend; aceptado el 25 de noviembre de 2026.
 - **Escenarios relacionados:** EC-09 (aviso oportuno a moderación y comercio), EC-04 (el registro de un reporte no se ve afectado), EC-05 (el núcleo no conoce el módulo nuevo), EC-08 (privacidad)
 - **Requisitos relacionados:** requisito «Avisos a moderación y comercio» (por numerar) (`docs/decisiones/avisos/escenario-y-requisito.md`), RF-012, RF-013, ADR-010 (PWA), ADR-012 (despliegue), ADR-015 (outbox), ADR-043 (campana), ADR-045 (suscripciones y privacidad)

@@ -2,6 +2,7 @@
 
 - **Estado:** Aceptado
 - **Fecha:** 2026-11-25
+- **Fecha de aceptación:** 2026-11-25 (fecha de la decisión registrada en la base ADRs de Notion)
 - **Responsables:** equipo de backend; aceptado el 25 de noviembre de 2026.
 - **Escenarios relacionados:** EC-08 (privacidad), EC-09 (el aviso no trae datos de nadie)
 - **Requisitos relacionados:** requisito «Avisos a moderación y comercio» (por numerar) (`docs/decisiones/avisos/escenario-y-requisito.md`), Ley 1581 de 2012 (habeas data), ADR-013 (privacidad por diseño), ADR-032 (eliminación de la cuenta), ADR-044 (Web Push y módulo `notifications`)

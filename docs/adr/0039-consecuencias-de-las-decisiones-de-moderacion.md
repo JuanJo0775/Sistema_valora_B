@@ -1,7 +1,8 @@
 # ADR-039: Estado final de cada decisión de moderación y causa visible de la suspensión
 
-- **Estado:** Propuesto (decisión del equipo registrada el 24-nov-2026; pendiente de aceptación formal)
+- **Estado:** Aceptado (decisión del equipo; evidencia en la sección «Aceptación y evidencia — 29-nov-2026»)
 - **Fecha:** 2026-11-24
+- **Fecha de aceptación:** 2026-11-24 (fecha de la decisión registrada en la base ADRs de Notion)
 - **Responsables:** integrante que dirige el backend; revisado por el equipo.
 - **Escenarios relacionados:** EC-03 (reportes maliciosos), EC-08 (privacidad)
 - **Requisitos relacionados:** RF-013; ADR-006, ADR-013, ADR-030
@@ -68,3 +69,14 @@ Se adopta **C**. Cada decisión deja el reporte en un estado final, igual en tod
 - `decide-moderation.spec.ts` y `moderation-consequences-e2e.spec.ts` (los tres caminos, de la cola a la tienda y al historial).
 - `suspend-reporter.spec.ts`, `lift-suspension.spec.ts`, `resolve-session.spec.ts` e `identity-suspension.spec.ts` (causa de la suspensión).
 - `report-merchant.spec.ts`, `merchant-profile.spec.ts` y `commerce-cases-http.spec.ts` (H31 y H15).
+
+
+## Aceptación y evidencia — 29-nov-2026
+
+Este ADR figuraba «Propuesto» en el repositorio y «Aceptado» en la base ADRs de Notion. El equipo pidió sincronizarlos, y **se acepta con la evidencia que sigue, no por trámite**. La fecha original del ADR (24-nov-2026) se conserva; la fecha de la aceptación formal no consta en el repositorio y se deja a confirmar por el equipo.
+
+- **Implementación:** `decide-moderation` (aprobar, descartar y observar cuentas dejan un estado final), `identity.accounts.suspension_reason` y `GET /v1/auth/session` con `suspension: { until, reason }`, sin la nota del moderador.
+- **Pruebas:** Las de su sección Verificación: `decide-moderation.spec.ts`, `moderation-consequences-e2e.spec.ts`, `suspend-reporter.spec.ts`, `lift-suspension.spec.ts`, `resolve-session.spec.ts`, `identity-suspension.spec.ts`, `report-merchant.spec.ts`, `merchant-profile.spec.ts` y `commerce-cases-http.spec.ts`.
+- **Commits:** El comportamiento y las pruebas llegaron en los PR de la épica de moderación del 24-nov (hallazgos H34, H33, H31, H15); este ADR no tiene un commit propio con su número en el mensaje.
+- **CI:** las pruebas del backend (1.932 al 29-nov-2026) pasan en la CI de `dev`, y el cambio llegó a `main` en el release v0.13.0 con el workflow «Despliegue» y la prueba de humo en verde (AS-E5).
+- **Límites declarados:** Se mantienen sus consecuencias negativas: los reportes observados antes del cambio siguen en la cola, en Mis aportes no se distingue un descarte de una observación y un solo reporte puede suspender 7 días (regla vigente). La aceptación cubre la decisión y su implementación probada; no afirma que sus brechas estén resueltas.

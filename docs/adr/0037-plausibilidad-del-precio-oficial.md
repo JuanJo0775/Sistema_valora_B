@@ -1,7 +1,8 @@
 # ADR-037: Plausibilidad del precio oficial: rechazo automático y revisión sin referencia
 
-- **Estado:** Propuesto (decisión del equipo registrada el 24-nov-2026; pendiente de aceptación formal)
+- **Estado:** Aceptado (decisión del equipo; evidencia en la sección «Aceptación y evidencia — 29-nov-2026»)
 - **Fecha:** 2026-11-24
+- **Fecha de aceptación:** 2026-11-25 (fecha de la decisión registrada en la base ADRs de Notion)
 - **Responsables:** integrante que dirige el backend; revisado por el equipo.
 - **Escenarios relacionados:** EC-02 (precio oficial), EC-03 (reportes maliciosos y datos erróneos), EC-05 (el núcleo no depende de commerce), EC-08 (privacidad)
 - **Requisitos relacionados:** RF-013, RF-016, RF-017; ADR-008, ADR-030
@@ -71,3 +72,14 @@ Constante de implementación (no es una regla de negocio): la carga por archivo 
 - Casos de uso: `publish-official-price.spec.ts`, `upload-official-prices.spec.ts`, `create-promotion.spec.ts`, `merchant-official-prices.spec.ts`, `apply-official-price-review.spec.ts`; en reliability, `moderation-queue.spec.ts` y `decide-moderation.spec.ts`.
 - Integración: `test/integration/official-price-plausibility.spec.ts` (el 422, el «en revisión», la cola, aprobar y descartar, el reemplazo, la carga CSV y las promociones) y los ajustes a las pruebas de comercio (cada una crea tres tiendas de referencia).
 - Contrato: `docs/openapi.yaml` y `test/contract/commerce.contract.spec.ts`.
+
+
+## Aceptación y evidencia — 29-nov-2026
+
+Este ADR figuraba «Propuesto» en el repositorio y «Aceptado» en la base ADRs de Notion. El equipo pidió sincronizarlos, y **se acepta con la evidencia que sigue, no por trámite**. La fecha original del ADR (24-nov-2026) se conserva; la fecha de la aceptación formal no consta en el repositorio y se deja a confirmar por el equipo.
+
+- **Implementación:** `src/domain/price-plausibility.ts`; casos de uso `publish-official-price`, `upload-official-prices` y `create-promotion` del módulo `commerce`; el rechazo 422 `IMPLAUSIBLE_OFFICIAL_PRICE` y el estado «en revisión» en la cola de moderación.
+- **Pruebas:** `src/domain/price-plausibility.spec.ts` (límites exactos sobre una mediana de $4.200), `publish-official-price.spec.ts`, `upload-official-prices.spec.ts`, `create-promotion.spec.ts` y la integración `test/integration/official-price-plausibility.spec.ts` (el 422, el «en revisión», la cola, la carga CSV y las promociones); contrato en `docs/openapi.yaml`.
+- **Commits:** `cc89cd6e` (contrato y ADR), `9ff79621` (pruebas y comportamiento del 24-nov).
+- **CI:** las pruebas del backend (1.932 al 29-nov-2026) pasan en la CI de `dev`, y el cambio llegó a `main` en el release v0.13.0 con el workflow «Despliegue» y la prueba de humo en verde (AS-E5).
+- **Límites declarados:** Se mantienen sus consecuencias negativas: posibles falsos positivos en liquidaciones o grandes formatos, la cola puede crecer en arranque en frío y un fraude ajustado al umbral del 40 % pasa. La aceptación cubre la decisión y su implementación probada; no afirma que sus brechas estén resueltas.

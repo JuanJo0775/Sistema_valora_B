@@ -9,6 +9,8 @@ Neon guarda la base, Render corre la API y Vercel sirve la PWA y reenvía `/v1/*
 | PWA y reenvío | `vercel.json` (repo del frontend) | Reenvía `/v1/*` a Render; el resto cae en `index.html` |
 | Migraciones y despliegue | `.github/workflows/deploy.yml` | Migra Neon y dispara Render |
 | Validación de Terraform | `.github/workflows/infra.yml` | `fmt`, `init` y `validate` en cada cambio |
+| Escaneo de la imagen | `.github/workflows/ci.yml`, job `Imagen` | Construye el `Dockerfile` y lo analiza con Trivy |
+| Staging | `.github/workflows/staging.yml`, `infra/neon/staging.tf` y `render.yaml` | Despliega `dev` en `valora-api-staging` |
 
 Lo manual es crear las cuentas, generar las claves y pegar los secretos. Ningún secreto va en Git (RN2).
 
@@ -193,11 +195,44 @@ Entre medias hubo ejecuciones manuales («Run workflow»): la 45868031170 (26-no
 
 **Prueba de humo manual del 27-nov-2026** (después del despliegue de v0.11.0, mismas comprobaciones que el flujo): 8 de 8 correctas, por `valora-api-faau.onrender.com` y por `www.valoora.app`. Además, `GET /v1/commerce/me/dispute` (una ruta que solo existe desde v0.11.0) respondió 401 y una ruta inventada 404, lo que confirmó que la versión nueva estaba en producción.
 
+## Escaneo de la imagen (ADR-046)
+
+El job **`Imagen`** de la CI corre en cada pull request y en cada push a `dev` y `main`: hace `docker build` del `Dockerfile` y lo analiza con Trivy. **Falla con cualquier hallazgo `CRITICAL` o `HIGH` que ya tenga corrección publicada** (`ignore-unfixed`). La acción va fijada por SHA.
+
+Si falla, la tabla del registro dice el paquete y la versión que lo corrige: se actualiza la dependencia o la imagen base. Si el hallazgo no aplica, se justifica en un archivo `.trivyignore` con el identificador y el motivo, por pull request.
+
+**Cómo marcarlo requerido** (una persona con permiso de administración, cuando el job ya esté en `dev`): «Settings», «Rules», «Rulesets», «Proteger dev y main», «Require status checks to pass», «Add checks», escribir `Imagen`, guardar. Los checks requeridos quedan en `Calidad`, `Pruebas`, `SonarQube` e `Imagen`. Para comprobarlo: `gh api repos/JuanJo0775/Sistema_valora_B/rules/branches/dev`.
+
+## Staging (ADR-046)
+
+Cada push a `dev` ejecuta `Staging` (`staging.yml`), sin aprobación:
+
+1. comprueba que estén los dos secretos y la variable, y que la cadena apunte a la base `valora_staging`;
+2. aplica las migraciones en esa base;
+3. dispara el Deploy Hook de `valora-api-staging` con el commit de la corrida;
+4. espera a que `/v1/health` sirva ese commit;
+5. corre la misma prueba de humo de solo lectura que producción.
+
+El límite es de **15 minutos** (EC-12): si se pasa, la corrida falla. La espera y la prueba de humo viven en `.github/scripts/esperar-version.sh` y `prueba-humo.sh`, que también usa `deploy.yml`.
+
+| Pieza | Staging | Producción |
+|---|---|---|
+| Rama | `dev` | `main` |
+| Entorno de GitHub | `staging`, sin aprobación | `produccion` |
+| Servicio de Render | `valora-api-staging` | `valora-api` |
+| Base de Neon | rama `staging` (copia de solo el esquema, sin datos), base `valora_staging` (solo migraciones) | rama `main`, base `valora` |
+| Dirección pública | `https://valora-api-staging-9vz6.onrender.com` | `https://www.valoora.app` (Vercel) |
+| Correo, Google, Supabase, push | Apagados | Según las variables de Render |
+
+**Límites:** staging no pasa por Vercel (no prueba el reenvío ni la caché pública), no tiene ping y duerme tras 15 minutos sin tráfico; comparte las 750 horas de instancia y el ancho de banda de la cuenta de Render (ADR-031) y la cuota de cómputo de Neon. La puesta en marcha tuvo pasos manuales (29-nov-2026): [despliegue-staging-pendientes.md](despliegue-staging-pendientes.md). Evidencia: [evidencia/EC-12.md](evidencia/EC-12.md).
+
+**Aprobación de producción:** el entorno `produccion` tiene revisor obligatorio desde el 29-nov-2026. Antes solo restringía la rama a `main`: los despliegues anteriores no tuvieron esa regla.
+
 ## Versionado al pasar de dev a main
 
 Cada vez que `dev` se lleva a `main` (pull request con merge commit) es una versión nueva, en los dos repositorios:
 
-1. Antes del merge, decidir el número con SemVer: cambio de contrato o ruptura sube la mayor, funcionalidad nueva la menor, corrección la de parche (la última es `v0.2.0`).
+1. Antes del merge, decidir el número con SemVer: cambio de contrato o ruptura sube la mayor, funcionalidad nueva la menor, corrección la de parche (la última se consulta con `gh release list`).
 2. Hacer el merge de `dev` a `main`. El push dispara `Despliegue`, que pide aprobación en el entorno `produccion`.
 3. Cuando el despliegue termine bien y `GET /v1/health` responda, crear la etiqueta y la publicación sobre ese commit de `main`: `gh release create vX.Y.Z --target main --generate-notes --title "vX.Y.Z — resumen corto"`.
 4. En el frontend se hace lo mismo con su propia numeración.
@@ -208,6 +243,10 @@ Cada vez que `dev` se lleva a `main` (pull request con merge commit) es una vers
 - **Frontend:** Vercel, «Deployments», «Instant Rollback».
 - **Base:** Neon conserva 6 horas de historial en el plan gratuito (`history_retention_seconds`): se puede restaurar una rama a un instante anterior desde la consola.
 - **Infraestructura:** `terraform apply` con el cambio revertido en Git. `terraform destroy` borra el proyecto y los datos: no lo corras sin copia.
+
+**Pasos para revertir la API:** (1) Render, `valora-api`, «Deploys», elegir el último despliegue correcto y «Rollback»; (2) comprobar que `/v1/health` muestra el commit anterior; (3) correr `bash .github/scripts/prueba-humo.sh <dirección de la API> https://www.valoora.app`; (4) revertir el cambio en `main` por pull request, para que el siguiente despliegue no lo vuelva a poner.
+
+**Tiempo de reversa:** **24 segundos** desde el clic en «Rollback» hasta que `/v1/health` sirvió la versión anterior, sin respuestas fallidas (medido sobre staging el 29-nov-2026, [evidencia/EC-12.md](evidencia/EC-12.md)). En producción no se ha medido. El «Rollback» de Render también restaura las variables de entorno que cambiaron entre los dos despliegues: revísalas después.
 
 ## Riesgos conocidos (ADR-012)
 

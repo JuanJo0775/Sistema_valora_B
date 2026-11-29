@@ -2,6 +2,7 @@
 
 - **Estado:** Aceptado (23-nov-2026), por decisión del dueño del proyecto
 - **Fecha:** 2026-11-17 (texto actualizado el 2026-11-22)
+- **Fecha de aceptación:** 2026-11-17 (fecha de la decisión registrada en la base ADRs de Notion)
 - **Responsables:** pendiente de asignar; pendiente de revisión del equipo. Redactado con apoyo de IA (Claude Code).
 - **Escenarios relacionados:** EC-06 (neutralidad), EC-08 (privacidad), EC-07 (fiabilidad sin conexión), EC-04 (rendimiento)
 - **Requisitos relacionados:** RF-009 (comparación), RF-005 (ubicación), RF-010 (vigencia); RNF-007, RNF-008; ADR-009, ADR-010, ADR-019, ADR-035

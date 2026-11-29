@@ -2,6 +2,7 @@
 
 - **Estado:** Aceptado
 - **Fecha:** 2026-11-08
+- **Fecha de aceptación:** 2026-11-08 (fecha de la decisión registrada en la base ADRs de Notion)
 - **Responsables:** PENDIENTE (equipo): la fuente no indica quién elaboró o revisó este ADR
 - **Escenarios relacionados:** EC-01, EC-07
 - **Requisitos relacionados:** en Notion hay 0 relaciones con RF y 0 con RNF; la extracción trae solo las URL de las páginas, no sus identificadores RF/RNF. PENDIENTE (equipo): listar los RF/RNF
