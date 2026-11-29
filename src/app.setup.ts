@@ -20,6 +20,8 @@ export function configureApp(app: INestApplication): void {
   (app as NestExpressApplication).use(compression({ threshold: COMPRESSION_THRESHOLD_BYTES }));
   // D7 (#205): el archivo de precios oficiales llega como text/csv. 1.000 filas caben de sobra en 1 MB.
   (app as NestExpressApplication).useBodyParser('text', { type: 'text/csv', limit: '1mb' });
+  // EC-08 (escaneo ZAP, AS-E6): no se anuncia el servidor.
+  (app as NestExpressApplication).disable('x-powered-by');
   app.setGlobalPrefix(API_PREFIX);
   app.useGlobalPipes(createValidationPipe());
   app.useGlobalFilters(new ErrorFilter(app.get(HttpAdapterHost)));
