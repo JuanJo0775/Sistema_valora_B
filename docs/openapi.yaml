@@ -1,12 +1,12 @@
 openapi: 3.1.0
 info:
   title: Valora API
-  version: 0.1.0-preliminar
-  summary: Contrato preliminar del núcleo de Valora (corte 1). Sujeto a revisión del equipo.
+  version: 0.13.0
+  summary: Contrato de la API de Valora, núcleo y módulo comercial (corte 3).
   description: |
     API REST de la plataforma colaborativa de comparación de precios Valora (ADR-002).
     Dos superficies: consumidor/reportante y moderación. La superficie de comercios
-    (corte 3) se lista al final con el prefijo /v1/commerce y la marca x-corte: 3.
+    (corte 3, ya implementada) se lista al final con el prefijo /v1/commerce y la marca x-corte: 3.
     Las respuestas públicas nunca incluyen correo, ubicación ni identificador del reportante (ADR-013).
 
     Ancho de banda (ADR-031): con Accept-Encoding, las respuestas de más de 1 kB salen comprimidas con
