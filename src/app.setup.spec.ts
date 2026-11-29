@@ -72,7 +72,7 @@ async function headersOf(path: string): Promise<Record<string, string | undefine
   await app.init();
   try {
     const response = await request(app.getHttpServer() as Parameters<typeof request>[0]).get(path);
-    return response.headers as Record<string, string | undefined>;
+    return response.headers;
   } finally {
     await app.close();
   }
