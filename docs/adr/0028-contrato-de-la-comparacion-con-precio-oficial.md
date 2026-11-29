@@ -2,7 +2,7 @@
 
 - **Estado:** Aceptado (confirmación del equipo: 2026-11-28; reunión con el docente realizada, fecha no informada)
 - **Fecha:** 2026-11-26 (borrador de AS-E4 del 16-nov-2026; ajustado al contrato construido en B4 y B6)
-- **Fecha de aceptación:** 2026-11-26 (fecha de la decisión registrada en la base ADRs de Notion)
+- **Fecha de aceptación:** 2026-11-28 (confirmación del equipo, según el estado de esta ficha)
 - **Responsables:** equipo de backend y de frontend; revisión con el docente confirmada por el equipo, sin cambios a la decisión (fecha de reunión no informada).
 - **Escenarios relacionados:** EC-06, EC-08, EC-05
 - **Requisitos relacionados:** RF-016, RF-017, RF-018, RNF-012 (transparencia del origen). Ajusta ADR-002 y ADR-009.

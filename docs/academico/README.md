@@ -15,7 +15,7 @@ Notion sigue siendo la fuente de las páginas de entregable que el equipo redact
 | Anexo 1 Ampliación del Corte 3 (A1, A4, B2, B3) | 3 | `42739c4a-833b-815d-9f8f-d1f1fb9cfe79` | [anexo-1-ampliacion-corte3.md](anexo-1-ampliacion-corte3.md) | 29-nov: qué se aplicó, evidencia y brechas; decisiones pendientes del equipo |
 | DR-1 Documento resumen tipo artículo | 3 | `41339c4a-833b-8121-80ca-f3cacf24b1d3` | [dr-1-documento-resumen.md](dr-1-documento-resumen.md) | 29-nov: borrador completo, pendiente de revisión del equipo |
 | B2 Impacto y escenario EC-12 (Anexo 1) | 3 | (sin página propia) | [b2-impacto-y-escenario.md](b2-impacto-y-escenario.md) | 29-nov: registrado antes de implementar; resultado en [../evidencia/EC-12.md](../evidencia/EC-12.md) |
-| MC-E6 Calidad del proceso y plan de mejora | 3 | `41339c4a-833b-8179-b94e-dc0615dec0ed` | [mc-e6-calidad-proceso.md](mc-e6-calidad-proceso.md) | 29-nov: borrador con plan de mejora de producto y proceso, pendiente de revisión del equipo |
+| MC-E6 Calidad del proceso y plan de mejora | 3 | `41339c4a-833b-8179-b94e-dc0615dec0ed` | [mc-e6-calidad-proceso.md](mc-e6-calidad-proceso.md) | Aprobado por el equipo el 29-nov-2026 |
 
 Las diferencias entre Notion, el repositorio y los mensajes del equipo están en [contradicciones-abiertas.md](contradicciones-abiertas.md): qué se resolvió con datos y qué decide el equipo.
 
