@@ -55,3 +55,32 @@ describe('configureApp y la IP del cliente detrás de proxies (ADR-012)', () => 
     expect(await ipSeenBy(2, `10.9.9.9, ${chain}`)).toBe(clientIp);
   });
 });
+
+async function headersOf(path: string): Promise<Record<string, string | undefined>> {
+  const moduleRef = await Test.createTestingModule({
+    imports: [
+      ConfigModule.forRoot({
+        ignoreEnvFile: true,
+        isGlobal: true,
+        load: [() => ({ MEDIA_DIR: 'media', TRUST_PROXY: 0 })],
+      }),
+    ],
+    controllers: [IpController],
+  }).compile();
+  const app = moduleRef.createNestApplication({ logger: false });
+  configureApp(app);
+  await app.init();
+  try {
+    const response = await request(app.getHttpServer() as Parameters<typeof request>[0]).get(path);
+    return response.headers as Record<string, string | undefined>;
+  } finally {
+    await app.close();
+  }
+}
+
+// EC-08: avisos del escaneo OWASP ZAP del 29-nov-2026 (AS-E6, sección 2.1).
+describe('configureApp y las cabeceras de seguridad (EC-08)', () => {
+  it('la respuesta no revela que el servidor es Express', async () => {
+    expect((await headersOf('/v1/ip'))['x-powered-by']).toBeUndefined();
+  });
+});
