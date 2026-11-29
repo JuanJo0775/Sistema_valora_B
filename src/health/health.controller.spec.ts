@@ -13,7 +13,7 @@ describe('GET /v1/health', () => {
   it('fuera de Render responde solo el estado', () => {
     delete process.env['RENDER_GIT_COMMIT'];
 
-    expect(new HealthController().check()).toEqual({ status: 'ok' });
+    expect(new HealthController().check()).toEqual({ status: 'roto' });
   });
 
   it('en Render dice los 7 primeros caracteres del commit que sirve', () => {
