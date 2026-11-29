@@ -1880,7 +1880,7 @@ paths:
       parameters:
         - name: reason
           in: query
-          schema: { type: string, enum: [apelacion, desviacion, sin_referencia, rafaga, marcado, discrepancia_oficial, verificacion_comercio] }
+          schema: { type: string, enum: [apelacion, desviacion, sin_referencia, rafaga, marcado, verificacion_comercio] }
         - $ref: '#/components/parameters/Limit'
       responses:
         '200':
@@ -4144,7 +4144,7 @@ components:
       required: [id, reason, productName, establishmentName, reportedPriceCop, reportersCount, createdAt]
       properties:
         id: { type: string, format: uuid, description: Id del reporte o, en sin_referencia, del precio oficial en revisión. }
-        reason: { type: string, enum: [apelacion, desviacion, sin_referencia, rafaga, marcado, discrepancia_oficial, verificacion_comercio] }
+        reason: { type: string, enum: [apelacion, desviacion, sin_referencia, rafaga, marcado, verificacion_comercio] }
         productName: { type: string, description: 'Producto y presentación, por ejemplo «Arroz Diana · 500 g».' }
         establishmentName: { type: string }
         reportedPriceCop: { type: integer }
