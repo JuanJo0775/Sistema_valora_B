@@ -1,8 +1,38 @@
 # AS-E5 · Sistema integrado — checklist de evidencias
 
-> **Entregable 5 de Arquitectura de Software II · Corte 3 (40 %).** Núcleo y módulo comercial integrados y desplegados, con demostración funcional (Guía §9, «Corte 3»). AS-E5 es **implementación**, no un documento: este archivo es el **checklist de evidencias a reunir** y el estado verificado a 2026-11-16. No contiene resultados: todo lo que no existe aparece como `PENDIENTE (equipo)`. La página de Notion `41339c4a-833b-816c-bd6d-e8f5e336c144` sigue como página base sin desarrollo (última edición 9-nov).
+> **Entregable 5 de Arquitectura de Software II · Corte 3 (40 %).** Núcleo y módulo comercial integrados y desplegados, con demostración funcional (Guía §9, «Corte 3»). AS-E5 es **implementación**, no un documento: este archivo es el **checklist de evidencias a reunir** y el estado verificado a 2026-11-16. No contiene resultados: todo lo que no existe aparece como `PENDIENTE (equipo)`. Al 16-nov, la página de Notion `41339c4a-833b-816c-bd6d-e8f5e336c144` seguía como página base sin desarrollo; hoy tiene el estado verificado del 28 y 29-nov (resumido en la sección 0).
 >
 > Redactado con apoyo de IA (Claude Code); el equipo debe revisarlo y poder defenderlo.
+
+## 0. Estado verificado al 29-nov-2026
+
+Las secciones 2 y 3 son la fotografía del 16-nov, cuando el módulo comercial y el despliegue no existían. Esta tabla dice cómo está cada punto de la sección 3 hoy. La página de AS-E5 en Notion tiene el mismo estado.
+
+| Punto (sección 3) | Estado | Evidencia |
+|---|---|---|
+| Análisis de impacto antes del primer commit de `commerce` | No | El primer commit es del 21-nov; la estimación previa no se registró. Brecha documentada en AS-E4 (Notion), secciones 4 y 3.1 |
+| Módulo `commerce` sin dependencias del núcleo hacia él (EC-05) | Sí | `src/modules/commerce/`; `pnpm depcheck` sin violaciones (AS-E4, sección 1.1). `src/moderation/` lo importa como capa de composición; falta que el equipo confirme esa lectura |
+| OpenAPI con las rutas reales, sin «preliminar» | Sí | 11 rutas de `/commerce` implementadas; `info.version` pasó de `0.1.0-preliminar` a `0.13.0` el 29-nov (versión del próximo release) |
+| `promotions` desde `commerce`, mismo orden con y sin promociones (EC-06) | Sí | `compare-product.spec.ts` (ADR-009, ADR-026) |
+| Precio oficial en la comparación dentro del límite de EC-02 | Sí | 50 cambios, máximo 4,9 s (#300, `docs/evidencia/EC-02.md`) |
+| Reglas oficial frente a reportado (RF-018) con pruebas | Sí | `src/domain/official-vs-reported.spec.ts`, `test/integration/comparison-official-http.spec.ts` (ADR-024, enmienda #301) |
+| RF-019 fuera del MVP | Sí | RF-019 opcional y fuera del MVP en Notion |
+| ADR-012 aceptado | Sí | `docs/adr/0012-despliegue-reproducible.md`, `DECISIONS.md` |
+| `Dockerfile` del backend y `vercel.json` del frontend | Sí | Los dos en `main` |
+| Base en el entorno de despliegue y migraciones por el pipeline | Sí | Neon (PostGIS); `.github/workflows/deploy.yml` migra y luego dispara Render |
+| Despliegue solo si pasan las comprobaciones | Sí | «Despliegue» en verde tras la CI en `main` el 27 y 28-nov (tres veces, la última `01371d6`) |
+| URL pública y capturas del registro y la comparación | Sí | `https://www.valoora.app`; capturas 8 a 10 en AS-E3 (Notion, 28-nov) |
+| Prueba de humo contra el desplegado | En parte | 29-nov: `SMOKE_URL=https://www.valoora.app pnpm smoke -- --solo-lectura`, 7 de 7 en verde. Falta el recorrido completo, que necesita una cuenta reportante verificada |
+| Cookie de sesión con el mismo origen (ADR-014) | Sí | Vercel reenvía `/v1/*` a Render: el navegador ve un solo origen (ADR-012) |
+| Pruebas de integración del módulo comercial | Sí | 13 archivos `test/integration/commerce-*.spec.ts`, dentro de las 1.932 pruebas en verde de `dev` |
+| Pruebas E2E sobre el sistema desplegado | No | Playwright corre en la CI del frontend contra el backend de `dev`, no contra producción |
+| Matriz de autorización con el rol de comercio | Sí | `docs/calidad/matriz-autorizacion.md` |
+| Guion y evidencia de la demostración | No | Demostración en vivo ante el jurado el 28-nov, según el equipo; no hay guion ni capturas en el repositorio |
+| Historial Git de todos los integrantes | En parte | `git shortlog -sn --no-merges` en `dev`: sarasanchez07 1.505 y JuanJo0775 / «Juan Jose» 115 commits |
+
+Otros pendientes:
+- Retirar o justificar la tienda de prueba «Tienda Prueba QA Comerciante». Su precio oficial (Arroz Diana 1 kg, $5.300) es coherente, pero en la misma tienda hay un reporte de la comunidad del 24-nov de $150 por 1 kg de arroz Roa que sale como el más barato de ese producto (corrección del 29-nov: no es un precio oficial).
+- Release de `dev` a `main` con los cambios del 28 y 29-nov.
 
 ## 1. Qué exige la guía
 
@@ -89,9 +119,9 @@ Cada casilla se marca solo cuando exista la evidencia enlazada. Nada se declara 
 
 - [x] Estado real del módulo comercial contrastado con `openapi.yaml` y `src/`.
 - [x] Huecos de despliegue identificados con evidencia.
-- [ ] Núcleo y módulo comercial integrados.
-- [ ] Despliegue reproducible.
-- [ ] Pruebas de integración.
+- [x] Núcleo y módulo comercial integrados (29-nov-2026, ver sección 0).
+- [x] Despliegue reproducible (27 y 28-nov-2026, ver sección 0).
+- [x] Pruebas de integración (29-nov-2026, ver sección 0).
 - [ ] Evidencia de demostración funcional.
 - [ ] Revisión y aprobación del equipo.
 

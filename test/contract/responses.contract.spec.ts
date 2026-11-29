@@ -8,6 +8,7 @@ import { configureApp } from '../../src/app.setup';
 import { ImportCatalog } from '../../src/modules/catalog';
 import { priceCurrent } from '../../src/modules/comparison/infrastructure/schema';
 import { ImportEstablishments } from '../../src/modules/establishments';
+import { RequestPasswordReset } from '../../src/modules/identity/application/request-password-reset';
 import { OlimpicaObservations, ONLINE_OFFERS_ENABLED } from '../../src/modules/imports';
 import { VAPID_PUBLIC_KEY } from '../../src/modules/notifications';
 import { OutboxRelay } from '../../src/shared/events';
@@ -599,7 +600,10 @@ describe('respuestas reales frente a docs/openapi.yaml (PR-09, #25)', () => {
       'POST /auth/reset-password',
       reset({ token: 'no-existe', password: 'una-clave-nueva-larga' }),
     );
-    // El enlace real llegó por correo: aquí se guarda uno propio para probar el 204.
+    // El enlace real llegó por correo: aquí se guarda uno propio para probar el 204. Antes se espera
+    // el guardado en segundo plano de «olvidé mi contraseña»; si llegara después del borrado,
+    // chocaría con el enlace propio (password_resets_pending_idx).
+    await app.get(RequestPasswordReset).settled();
     await db.execute(sql`delete from identity.password_resets`);
     await db.execute(
       sql`insert into identity.password_resets (id, account_id, token_hash, created_at, expires_at)

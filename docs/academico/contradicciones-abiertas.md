@@ -47,7 +47,21 @@ Nada se ha escrito en Notion. Propuesta, de menor a mayor riesgo:
 3. **Destructivo o de numeración:** A3 (renumerar ADR-019) y A7 (fusionar o borrar filas): hubo dos incidentes de borrado el 9-nov, así que solo con confirmación explícita y copia previa.
 
 
-## Cierre de contradicciones ADR verificadas en main — 28-nov-2026
+## 4. Actualización de estados ADR — 28-nov-2026
+
+La tabla de §2 conserva la fotografía histórica de la lectura del 16-nov-2026. Tras consultar la base ADRs de Notion y los archivos de la rama `dev`, las siguientes contradicciones de estado se consideran resueltas:
+
+| Referencia histórica | Estado verificado al 28-nov-2026 | Resolución |
+|---|---|---|
+| A1 — ADR-012 | Aceptado en Notion y en `docs/DECISIONS.md`, con fecha 16-nov-2026 | Resuelta; no queda pendiente de confirmación |
+| A3 — ADR-019 | Una ficha en Notion, Aceptado el 16-nov-2026; `docs/adr/0019-mapa-osm-leaflet.md` y `DECISIONS.md` describen el mismo tema | Resuelta; no se renumera ni se crea un segundo ADR-019 |
+| A4 — ADR-007 | Aceptado en Notion y en `docs/adr/0007-catalogo-canonico.md`, fecha 11-nov-2026 | Resuelta; `DECISIONS.md` lo registra en la sección Catálogo |
+| A5 — ADR-004 | Aceptado en Notion y en `docs/adr/0004-cqrs-precio-vigente.md`, fecha 12-nov-2026 | Resuelta |
+| A6 — ADR-004, 006, 008, 009, 013 y 016 | Aceptados en Notion y en sus archivos individuales; también figuran en la tabla de `DECISIONS.md` | Resuelta; las brechas de medición o validación no revierten por sí solas el estado de decisión |
+
+El estado global consultado en Notion es 39 Aceptados y 2 Propuestos (ADR-023 y ADR-024), sobre 41 registros. Esta conciliación actualiza los estados, no reescribe las fechas ni convierte las brechas de calidad en verificaciones cumplidas. Las demás entradas de la tabla histórica se mantienen fuera del alcance de esta corrección.
+
+## 5. Cierre de contradicciones ADR verificadas en main — 28-nov-2026
 
 La revisión documental confirma en Notion 39 ADR Aceptados y 2 Propuestos. ADR-025 a ADR-028 fueron aceptados tras la reunión con el docente confirmada por el equipo, con fecha exacta no informada; ADR-036 (correo de bienvenida en backend) se acepta con pruebas de implementación; ADR-041/042 se aceptan con evidencia del retiro del piloto, la revisión firmada de la semilla y la arquitectura apagada hasta autorización escrita. ADR-023 y ADR-024 siguen Propuestos por las brechas específicas descritas en `docs/adr/0023` y `docs/adr/0024`.
 

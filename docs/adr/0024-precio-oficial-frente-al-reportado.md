@@ -31,19 +31,31 @@ Se adopta la D. Decisiones del grill (D1) y sus precisiones al construir:
 6. **Dónde vive:** `src/domain/official-vs-reported.ts` (`officialVsReported`, parámetros en `DISCREPANCY_PARAMS = { threshold: 0.05, minReports: 2 }`). Un reporte cuenta como confiable si su nivel no es `baja`.
 7. **Quién la aplica:** `comparison`, al leer (`resolveOfficial`), con los reportes de la tienda que le entrega `reliability` por su interfaz pública (un reporte por persona, con su nivel, sin claves). La misma regla alimenta la comparación, los precios por tienda y, por una puerta de entrada pública de `comparison` (`OfficialDiscrepancies`), los avisos al comercio (B9). `commerce` importa del núcleo, nunca al revés.
 
-**Diferencias con el borrador de AS-E4**, por si alguien lo compara: no existe `ReportedEvidence` ni una vigilancia que escuche `PriceAssessed`; las discrepancias se calculan al leer (también en los avisos, que llegan con hasta una hora de retraso, ADR-044). El motivo `discrepancia_oficial` está en el contrato de la cola de moderación, pero **ningún código lo produce todavía**: el reporte aislado que se aparta del oficial no se envía a revisión por ese camino.
+**Diferencias con el borrador de AS-E4**, por si alguien lo compara: no existe `ReportedEvidence` ni una vigilancia que escuche `PriceAssessed`; las discrepancias se calculan al leer (también en los avisos, que llegan con hasta una hora de retraso, ADR-044). El motivo `discrepancia_oficial` estaba en el contrato de la cola de moderación sin que ningún código lo produjera; se retiró el 28-nov-2026 (ver «Enmienda del 28-nov-2026»).
 
 ## Consecuencias
 
 - Positivas: una sola regla, probada, para mostrar y para avisar; `reliability` no aprende nada comercial; sin datos guardados que se pongan viejos.
-- Negativas / riesgos: una consulta más a `reliability` por cada oficial al construir la comparación; el aviso de discrepancia no es inmediato; el motivo `discrepancia_oficial` queda declarado sin usar.
+- Negativas / riesgos: una consulta más a `reliability` por cada oficial al construir la comparación; el aviso de discrepancia no es inmediato.
 - Trade-offs aceptados: más lectura a cambio de una regla sin estado y neutral.
+
+## Enmienda del 28-nov-2026: el reporte aislado no va a la cola de moderación
+
+RF-018 RN4 decía que un reporte aislado, o de reputación baja, que contradice al oficial «se envía a revisión», y el contrato declaraba el motivo `discrepancia_oficial` para eso. Ningún código lo producía. Construirlo tal cual rompía esta misma regla: `reliability` solo entrega a `officialVsReported` los reportes confiables, así que un primer reporte enviado a revisión dejaría de contar y el segundo nunca encontraría con quién corroborar (punto 4).
+
+**Decisión del equipo:**
+
+1. Se retira `discrepancia_oficial` de los motivos de `GET /v1/moderation/queue` en `docs/openapi.yaml`.
+2. RF-018 RN4 queda así: «Un reporte aislado, o de reputación baja, no puede desplazar un precio oficial: el oficial se sigue mostrando y el reporte sigue contando para una corroboración posterior. Si el reporte es atípico frente a la mediana o la referencia, lo detecta la regla de anomalías (ADR-006, ADR-030) como cualquier otro reporte».
+3. La protección del comercio la dan esta regla, que exige 2 o más reportes del mismo lado (punto 4), y la detección de anomalías, que ya manda a la cola (motivo `desviacion`) los precios atípicos.
+
+**Alternativa descartada:** un aviso en la cola que no deje el reporte «en revisión» y se cierre solo al corroborarse o al cambiar el oficial. Cumplía la redacción original de RN4, pero exigía una tabla, un evento y decisiones de moderación nuevas (tres PR) para un caso que la regla y la detección de anomalías ya cubren.
 
 ## Verificación
 
 - `src/domain/official-vs-reported.spec.ts`: mediana (par, impar, extremo), recientes y posteriores, umbral de 5 %, mismo lado.
 - `src/modules/comparison/application/compare-product.spec.ts`: la comparación con oficial y con discrepancia, y «los resultados son idénticos con y sin promociones» (ADR-009, EC-06).
-- El objeto `discrepancy` está en el contrato (`PriceDiscrepancy` en `docs/openapi.yaml`), pero ninguna prueba de contrato lo ejercita todavía: `test/contract/commerce.contract.spec.ts` cubre los precios oficiales, no la comparación con discrepancia.
+- El objeto `discrepancy` (`PriceDiscrepancy` en `docs/openapi.yaml`) sí se valida contra el contrato: `test/integration/comparison-official-http.spec.ts` publica un oficial, registra dos reportes que lo contradicen y pasa la respuesta con `discrepancy` por `contractErrors` (corrección del 28-nov-2026: este ADR decía que ninguna prueba lo ejercitaba).
 
 ## Referencias
 
