@@ -43,7 +43,7 @@ Se adopta la D. Decisiones del grill (D1) y sus precisiones al construir:
 
 - `src/domain/official-vs-reported.spec.ts`: mediana (par, impar, extremo), recientes y posteriores, umbral de 5 %, mismo lado.
 - `src/modules/comparison/application/compare-product.spec.ts`: la comparación con oficial y con discrepancia, y «los resultados son idénticos con y sin promociones» (ADR-009, EC-06).
-- El objeto `discrepancy` está en el contrato (`PriceDiscrepancy` en `docs/openapi.yaml`), pero ninguna prueba de contrato lo ejercita todavía: `test/contract/commerce.contract.spec.ts` cubre los precios oficiales, no la comparación con discrepancia.
+- El objeto `discrepancy` (`PriceDiscrepancy` en `docs/openapi.yaml`) sí se valida contra el contrato: `test/integration/comparison-official-http.spec.ts` publica un oficial, registra dos reportes que lo contradicen y pasa la respuesta con `discrepancy` por `contractErrors` (corrección del 28-nov-2026: este ADR decía que ninguna prueba lo ejercitaba).
 
 ## Referencias
 
