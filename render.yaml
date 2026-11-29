@@ -77,3 +77,45 @@ services:
         sync: false
       - key: GOOGLE_REDIRECT_URI
         sync: false
+
+  # Staging (ADR-046): misma imagen que producción, desde dev. Lo despliega .github/workflows/staging.yml.
+  # Sin correo, Google, Supabase ni avisos push: no escribe a personas reales. Se llama directo, sin
+  # Vercel, por eso confía en un solo proxy. No tiene ping: duerme cuando nadie lo usa.
+  - type: web
+    name: valora-api-staging
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    region: virginia
+    branch: dev
+    numInstances: 1
+    healthCheckPath: /v1/health
+    autoDeployTrigger: 'off'
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: '10000'
+      - key: TRUST_PROXY
+        value: '1'
+      # La base valora_staging de la rama staging de Neon; nunca la de producción.
+      - key: DATABASE_URL
+        sync: false
+      # La validación de la configuración la exige; se pone la misma de DATABASE_URL.
+      - key: DATABASE_URL_TEST
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: REPORTER_KEY_SECRET
+        generateValue: true
+      - key: OUTBOX_POLL_INTERVAL_MS
+        value: '5000'
+      - key: OUTBOX_MAX_ATTEMPTS
+        value: '5'
+      - key: MEDIA_DIR
+        value: media
+      # https://<dirección de staging>/media
+      - key: MEDIA_PUBLIC_URL
+        sync: false
+      - key: REQUIRE_VERIFIED_EMAIL
+        value: 'false'
