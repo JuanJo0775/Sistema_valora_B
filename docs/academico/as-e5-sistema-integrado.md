@@ -12,7 +12,7 @@ Las secciones 2 y 3 son la fotografía del 16-nov, cuando el módulo comercial y
 |---|---|---|
 | Análisis de impacto antes del primer commit de `commerce` | No | El primer commit es del 21-nov; la estimación previa no se registró. Brecha documentada en AS-E4 (Notion), secciones 4 y 3.1 |
 | Módulo `commerce` sin dependencias del núcleo hacia él (EC-05) | Sí | `src/modules/commerce/`; `pnpm depcheck` sin violaciones (AS-E4, sección 1.1). `src/moderation/` lo importa como capa de composición; falta que el equipo confirme esa lectura |
-| OpenAPI con las rutas reales, sin «preliminar» | En parte | 11 rutas de `/commerce` implementadas; `info.version` sigue en `0.1.0-preliminar` |
+| OpenAPI con las rutas reales, sin «preliminar» | Sí | 11 rutas de `/commerce` implementadas; `info.version` pasó de `0.1.0-preliminar` a `0.13.0` el 29-nov (versión del próximo release) |
 | `promotions` desde `commerce`, mismo orden con y sin promociones (EC-06) | Sí | `compare-product.spec.ts` (ADR-009, ADR-026) |
 | Precio oficial en la comparación dentro del límite de EC-02 | Sí | 50 cambios, máximo 4,9 s (#300, `docs/evidencia/EC-02.md`) |
 | Reglas oficial frente a reportado (RF-018) con pruebas | Sí | `src/domain/official-vs-reported.spec.ts`, `test/integration/comparison-official-http.spec.ts` (ADR-024, enmienda #301) |
@@ -31,7 +31,7 @@ Las secciones 2 y 3 son la fotografía del 16-nov, cuando el módulo comercial y
 | Historial Git de todos los integrantes | En parte | `git shortlog -sn --no-merges` en `dev`: sarasanchez07 1.505 y JuanJo0775 / «Juan Jose» 115 commits |
 
 Otros pendientes:
-- Retirar o justificar la tienda de prueba «Tienda Prueba QA Comerciante», cuyo precio oficial de $150 por 1 kg de arroz sale como el más barato en producción.
+- Retirar o justificar la tienda de prueba «Tienda Prueba QA Comerciante». Su precio oficial (Arroz Diana 1 kg, $5.300) es coherente, pero en la misma tienda hay un reporte de la comunidad del 24-nov de $150 por 1 kg de arroz Roa que sale como el más barato de ese producto (corrección del 29-nov: no es un precio oficial).
 - Release de `dev` a `main` con los cambios del 28 y 29-nov.
 
 ## 1. Qué exige la guía
