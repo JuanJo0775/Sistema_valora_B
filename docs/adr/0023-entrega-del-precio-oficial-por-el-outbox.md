@@ -40,7 +40,8 @@ RNF-002 pide que el precio oficial anterior deje de verse como vigente en 5 minu
 
 - `test/integration/commerce-official-prices-http.spec.ts` y `commerce-official-prices-repository.spec.ts`: publicar y reconfirmar.
 - dependency-cruiser: `nucleo-no-conoce-commerce` en `pnpm depcheck`.
-- **No existe todavía la prueba de 50 cambios que mide el retraso de propagación (RNF-002, p95 y máximo).** Es la evidencia que falta para dar este ADR por cumplido.
+- `test/integration/ec02-official-price-propagation.spec.ts` (28-nov-2026): 50 cambios de precio oficial con el repartidor a su intervalo real (5 s). Cada cambio se vio en la comparación en **4,9 s como máximo** (p95 4.887 ms) frente a los 5 minutos de RNF-002. Detalle y límites de la medición (caché del CDN, evento fallido): [`docs/evidencia/EC-02.md`](../evidencia/EC-02.md).
+- Sigue sin cubrirse el caso de un evento que agota sus reintentos (ver «Consecuencias»). La aceptación de este ADR la decide el equipo.
 
 ## Referencias
 
