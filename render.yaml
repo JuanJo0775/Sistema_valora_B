@@ -79,8 +79,8 @@ services:
         sync: false
 
   # Staging (ADR-046): misma imagen que producción, desde dev. Lo despliega .github/workflows/staging.yml.
-  # Sin correo, Google, Supabase ni avisos push: no escribe a personas reales. Se llama directo, sin
-  # Vercel, por eso confía en un solo proxy. No tiene ping: duerme cuando nadie lo usa.
+  # Sin correo, Google, Supabase ni avisos push: no escribe a personas reales. La PWA de staging (vista
+  # previa de dev en Vercel) le llega a través de Vercel. No tiene ping: duerme cuando nadie lo usa.
   - type: web
     name: valora-api-staging
     runtime: docker
@@ -96,8 +96,9 @@ services:
         value: production
       - key: PORT
         value: '10000'
+      # Dos proxies, como producción: Vercel y Render. Así los límites por IP no juntan a quienes prueban.
       - key: TRUST_PROXY
-        value: '1'
+        value: '2'
       # La base valora_staging de la rama staging de Neon; nunca la de producción.
       - key: DATABASE_URL
         sync: false
