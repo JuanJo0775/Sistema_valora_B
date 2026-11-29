@@ -73,7 +73,7 @@ Se adopta **C**. Cada decisión deja el reporte en un estado final, igual en tod
 
 ## Aceptación y evidencia — 29-nov-2026
 
-Este ADR figuraba «Propuesto» en el repositorio y «Aceptado» en la base ADRs de Notion. El equipo pidió sincronizarlos, y **se acepta con la evidencia que sigue, no por trámite**. La fecha original del ADR (24-nov-2026) se conserva; la fecha de la aceptación formal no consta en el repositorio y se deja a confirmar por el equipo.
+Este ADR figuraba «Propuesto» en el repositorio y «Aceptado» en la base ADRs de Notion. El equipo pidió sincronizarlos, y **se acepta con la evidencia que sigue, no por trámite**. La fecha original del ADR (24-nov-2026) se conserva; la fecha de aceptación es la del encabezado.
 
 - **Implementación:** `decide-moderation` (aprobar, descartar y observar cuentas dejan un estado final), `identity.accounts.suspension_reason` y `GET /v1/auth/session` con `suspension: { until, reason }`, sin la nota del moderador.
 - **Pruebas:** Las de su sección Verificación: `decide-moderation.spec.ts`, `moderation-consequences-e2e.spec.ts`, `suspend-reporter.spec.ts`, `lift-suspension.spec.ts`, `resolve-session.spec.ts`, `identity-suspension.spec.ts`, `report-merchant.spec.ts`, `merchant-profile.spec.ts` y `commerce-cases-http.spec.ts`.

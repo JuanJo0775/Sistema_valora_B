@@ -7,6 +7,11 @@ on:
   push:
     branches: [dev]
   workflow_dispatch:
+    inputs:
+      cargar_semilla:
+        description: Cargar la semilla de seed/ en la base de staging (para pruebas con personas)
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -21,8 +26,9 @@ jobs:
     name: Migrar y desplegar en staging
     if: github.ref == 'refs/heads/dev'
     runs-on: ubuntu-latest
-    # 15 minutos es la medida de EC-12: si no llega a staging en ese tiempo, la corrida falla.
-    timeout-minutes: 15
+    # 15 minutos es la medida de EC-12: si no llega a staging en ese tiempo, la corrida falla. La carga
+    # manual de la semilla no forma parte de esa medida y tarda más.
+    timeout-minutes: ${{ inputs.cargar_semilla && 30 || 15 }}
     environment: staging
     steps:
       - uses: actions/checkout@v4
@@ -63,6 +69,24 @@ jobs:
         run: pnpm db:migrate
         env:
           DATABASE_URL: ${{ secrets.NEON_DATABASE_URL_STAGING }}
+
+      # La misma semilla idempotente de producción (#51), solo a pedido. La comprobación inicial ya
+      # garantiza que la base es valora_staging. Los secretos de sesión se generan al azar: no se usan.
+      - name: Cargar la semilla en staging (opcional)
+        if: ${{ inputs.cargar_semilla }}
+        run: |
+          export SESSION_SECRET="$(openssl rand -hex 16)" REPORTER_KEY_SECRET="$(openssl rand -hex 16)"
+          pnpm build && node dist/seed.js
+        env:
+          NODE_ENV: production
+          PORT: '3000'
+          DATABASE_URL: ${{ secrets.NEON_DATABASE_URL_STAGING }}
+          DATABASE_URL_TEST: ${{ secrets.NEON_DATABASE_URL_STAGING }}
+          OUTBOX_POLL_INTERVAL_MS: '5000'
+          OUTBOX_MAX_ATTEMPTS: '5'
+          MEDIA_DIR: media
+          MEDIA_PUBLIC_URL: http://localhost/media
+          REQUIRE_VERIFIED_EMAIL: 'false'
 
       # ref: Render despliega el commit de esta corrida aunque dev ya haya avanzado.
       - name: Disparar el despliegue en Render

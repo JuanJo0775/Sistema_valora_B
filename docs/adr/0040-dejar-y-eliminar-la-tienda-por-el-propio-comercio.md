@@ -50,7 +50,7 @@ Hasta ahora el modelo no guardaba quién creó una tienda de forma utilizable: l
 
 ## Aceptación y evidencia — 29-nov-2026
 
-Este ADR figuraba «Propuesto» en el repositorio y «Aceptado» en la base ADRs de Notion. El equipo pidió sincronizarlos, y **se acepta con la evidencia que sigue, no por trámite**. La fecha original del ADR (24-nov-2026) se conserva; la fecha de la aceptación formal no consta en el repositorio y se deja a confirmar por el equipo.
+Este ADR figuraba «Propuesto» en el repositorio y «Aceptado» en la base ADRs de Notion. El equipo pidió sincronizarlos, y **se acepta con la evidencia que sigue, no por trámite**. La fecha original del ADR (24-nov-2026) se conserva; la fecha de aceptación es la del encabezado.
 
 - **Implementación:** `POST /v1/commerce/me/leave` (`leave-establishment.ts`, `merchant-departures.ts`), `DELETE /v1/commerce/establishment` (`delete-my-establishment.ts`), `canDeleteEstablishment` en `GET /v1/commerce/me` y la migración 0050 (`created_establishment`, `status` y `retired_at`).
 - **Pruebas:** `leave-establishment.spec.ts`, `delete-my-establishment.spec.ts`, `merchant-profile.spec.ts` y la integración `test/integration/commerce-leave-http.spec.ts`.
