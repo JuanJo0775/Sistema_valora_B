@@ -1,8 +1,21 @@
-# Staging: lo que solo puede hacer una persona (ADR-046)
+# Staging: puesta en marcha y pasos de una persona (ADR-046)
 
 El repositorio ya trae el pipeline (`staging.yml`), el servicio en `render.yaml` y la rama de Neon en `infra/neon/staging.tf`. Faltan estos pasos, una sola vez. Ningún valor secreto va al repositorio, a un chat ni a una captura.
 
-Estado revisado el 29-nov-2026: Neon tiene el proyecto `valora` con una sola rama (`main`). Render tiene un servicio (`valora-api`) y el Blueprint `valora`, que lee `render.yaml` de la rama **`main`** con sincronización automática. GitHub tiene el entorno `produccion` y no tiene `staging`.
+## Estado al 29-nov-2026
+
+| Paso | Estado |
+|---|---|
+| 1. Rama `staging` (solo esquema) y base `valora_staging` en Neon | Hecho |
+| 2. Servicio `valora-api-staging` en Render (plan Free, repositorio público, auto-deploy apagado) | Hecho |
+| 3. Entorno `staging` en GitHub con sus dos secretos y `API_URL` | Hecho |
+| 4. Check requerido `Imagen` | Hecho |
+| 5. Revisor obligatorio en `produccion` | Hecho |
+| 6. Medir la reversa | Pendiente |
+| Contraseña propia para `valora_owner` en la rama `staging` | `PENDIENTE (equipo)`: confirmar |
+| Importar los recursos de staging en Terraform | `PENDIENTE (equipo)` |
+
+Lo que sigue sirve para reconstruirlo desde cero.
 
 ## 1. Base de staging en Neon
 
@@ -22,7 +35,7 @@ Si `plan` propone cambiar o reemplazar `neon_project.valora`, **no apliques**: e
 
 **Vía B, consola de Neon** (sin instalar nada):
 
-1. Proyecto `valora`, «Branches», «Create branch»: nombre `staging`, desde `main`, con cómputo.
+1. Proyecto `valora`, «Branches», «Create branch»: nombre `staging`, «Auto-delete» en «Never», desde `main`, opción **«Branch schema only»** (sin datos).
 2. En la rama `staging`, «Databases», «New database»: nombre `valora_staging`, dueño `valora_owner`.
 3. Para que Terraform la reconozca después: `terraform import neon_branch.staging ...`, `neon_endpoint.staging` y `neon_database.staging`.
 
