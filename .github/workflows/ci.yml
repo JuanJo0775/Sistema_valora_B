@@ -90,6 +90,29 @@ jobs:
           path: coverage/lcov.info
           retention-days: 7
 
+  # ADR-046: la imagen que despliega Render se construye y se analiza antes de mezclar. Bloquea con un
+  # hallazgo crítico o alto que ya tenga corrección publicada.
+  imagen:
+    name: Imagen
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Construir la imagen
+        run: docker build --tag valora-api:ci .
+
+      # Fijada por SHA: en marzo de 2026 se reescribieron etiquetas de esta acción.
+      - name: Escanear vulnerabilidades con Trivy
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: valora-api:ci
+          scanners: vuln
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          exit-code: '1'
+          format: table
+
   sonarqube:
     name: SonarQube
     needs: pruebas
