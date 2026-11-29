@@ -60,7 +60,7 @@ Una revisión de seguridad mostró que la regla se evitaba proponiendo una tiend
 
 ## Aceptación y evidencia — 29-nov-2026
 
-Este ADR figuraba «Propuesto» en el repositorio y «Aceptado» en la base ADRs de Notion. El equipo pidió sincronizarlos, y **se acepta con la evidencia que sigue, no por trámite**. La fecha original del ADR (24-nov-2026) se conserva; la fecha de la aceptación formal no consta en el repositorio y se deja a confirmar por el equipo.
+Este ADR figuraba «Propuesto» en el repositorio y «Aceptado» en la base ADRs de Notion. El equipo pidió sincronizarlos, y **se acepta con la evidencia que sigue, no por trámite**. La fecha original del ADR (24-nov-2026) se conserva; la fecha de aceptación es la del encabezado.
 
 - **Implementación:** `src/domain/chain-store.ts` (`isChainStore`, lista `CHAIN_NAMES`) y `claim-establishment.ts`: cadena → 422 `CHAIN_STORE_NOT_CLAIMABLE`; supermercado que no es de cadena → `pre_aprobado` y caso «reclamo»; barrio y minimercado → verificación por cercanía de 50 m.
 - **Pruebas:** `src/domain/chain-store.spec.ts`, `claim-establishment.spec.ts`, `initial-prices.spec.ts` (usa `isChainStore`) y la integración `test/integration/commerce-claims-http.spec.ts`; contrato en `docs/openapi.yaml`.

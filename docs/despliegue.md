@@ -223,8 +223,11 @@ El límite es de **15 minutos** (EC-12): si se pasa, la corrida falla. La espera
 | Base de Neon | rama `staging` (copia de solo el esquema, sin datos), base `valora_staging` (solo migraciones) | rama `main`, base `valora` |
 | Dirección pública | `https://valora-api-staging-9vz6.onrender.com` | `https://www.valoora.app` (Vercel) |
 | Correo, Google, Supabase, push | Apagados | Según las variables de Render |
+| PWA | Vista previa de `dev`: `https://sistema-valora-f-git-dev-martha1987mmm-7761s-projects.vercel.app` (pide iniciar sesión en Vercel) | `https://www.valoora.app` |
+| Semilla | A pedido: «Staging», «Run workflow», «Cargar la semilla» | «Despliegue», «Cargar la semilla» |
+| «Modo prueba de usabilidad» | Disponible | No existe |
 
-**Límites:** staging no pasa por Vercel (no prueba el reenvío ni la caché pública), no tiene ping y duerme tras 15 minutos sin tráfico; comparte las 750 horas de instancia y el ancho de banda de la cuenta de Render (ADR-031) y la cuota de cómputo de Neon. La puesta en marcha tuvo pasos manuales (29-nov-2026): [despliegue-staging-pendientes.md](despliegue-staging-pendientes.md). Evidencia: [evidencia/EC-12.md](evidencia/EC-12.md).
+**Límites:** la prueba de humo llama a la API de staging directo, sin Vercel; staging no tiene ping y duerme tras 15 minutos sin tráfico; comparte las 750 horas de instancia y el ancho de banda de la cuenta de Render (ADR-031) y la cuota de cómputo de Neon. La puesta en marcha tuvo pasos manuales (29-nov-2026): [despliegue-staging-pendientes.md](despliegue-staging-pendientes.md). Evidencia: [evidencia/EC-12.md](evidencia/EC-12.md).
 
 **Aprobación de producción:** el entorno `produccion` tiene revisor obligatorio desde el 29-nov-2026. Antes solo restringía la rama a `main`: los despliegues anteriores no tuvieron esa regla.
 

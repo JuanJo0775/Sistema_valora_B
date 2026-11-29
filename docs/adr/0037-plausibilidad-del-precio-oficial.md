@@ -76,7 +76,7 @@ Constante de implementación (no es una regla de negocio): la carga por archivo 
 
 ## Aceptación y evidencia — 29-nov-2026
 
-Este ADR figuraba «Propuesto» en el repositorio y «Aceptado» en la base ADRs de Notion. El equipo pidió sincronizarlos, y **se acepta con la evidencia que sigue, no por trámite**. La fecha original del ADR (24-nov-2026) se conserva; la fecha de la aceptación formal no consta en el repositorio y se deja a confirmar por el equipo.
+Este ADR figuraba «Propuesto» en el repositorio y «Aceptado» en la base ADRs de Notion. El equipo pidió sincronizarlos, y **se acepta con la evidencia que sigue, no por trámite**. La fecha original del ADR (24-nov-2026) se conserva; la fecha de aceptación es la del encabezado.
 
 - **Implementación:** `src/domain/price-plausibility.ts`; casos de uso `publish-official-price`, `upload-official-prices` y `create-promotion` del módulo `commerce`; el rechazo 422 `IMPLAUSIBLE_OFFICIAL_PRICE` y el estado «en revisión» en la cola de moderación.
 - **Pruebas:** `src/domain/price-plausibility.spec.ts` (límites exactos sobre una mediana de $4.200), `publish-official-price.spec.ts`, `upload-official-prices.spec.ts`, `create-promotion.spec.ts` y la integración `test/integration/official-price-plausibility.spec.ts` (el 422, el «en revisión», la cola, la carga CSV y las promociones); contrato en `docs/openapi.yaml`.
