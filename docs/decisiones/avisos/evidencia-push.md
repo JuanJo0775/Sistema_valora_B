@@ -1,6 +1,6 @@
 # Evidencia de los avisos push (B#261)
 
-> **Estado (26 de noviembre de 2026): probado en iPhone con la PWA instalada y en Android; la latencia p95 de EC-09 no está medida.** Quedan sin probar PC, iPhone sin instalar, desactivar, el límite de un aviso cada 5 minutos, el permiso denegado y el envío con Render dormido. #261 se cerró con este alcance por decisión del equipo; lo no medido sigue siendo una brecha de la evidencia de EC-09. Para EC-09 (ADR-044) y RF-020.
+> **Estado (26 de noviembre de 2026): probado en iPhone con la PWA instalada y en Android. Actualización del 29-nov: la latencia de EC-09 está medida y cumple ([`../../evidencia/EC-09.md`](../../evidencia/EC-09.md)).** Quedan sin probar PC, iPhone sin instalar, desactivar, el límite de un aviso cada 5 minutos, el permiso denegado y el envío con Render dormido. #261 se cerró con este alcance por decisión del equipo; lo no medido sigue siendo una brecha de la evidencia de EC-09. Para EC-09 (ADR-044) y RF-020.
 
 ## 1. Antes de probar: configuración del despliegue
 
@@ -89,6 +89,8 @@ Los avisos del comercio no escriben esta línea (llegan con hasta una hora de re
 | Fecha | Avisos medidos | p50 | p95 | Máximo | ¿Cumple 95 % en 60 s? |
 |---|---|---|---|---|---|
 | 26-nov-2026 | 1 | (sin registro) | (sin registro) | (sin registro) | **No medido.** Con un solo aviso no hay p95 |
+| 26 al 29-nov-2026 (registros de producción) | 5 | 2.865 ms | (5 avisos: no significativo) | 5.270 ms | Los 5 en menos de 60 s |
+| 29-nov-2026 (prueba controlada, emisor de prueba) | 50 | 2.610 ms | 4.773 ms | 5.002 ms | **Sí** |
 
 Con muy pocos avisos el p95 no es significativo; provocar al menos 20 y decirlo en la tabla.
 
