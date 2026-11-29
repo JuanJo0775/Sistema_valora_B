@@ -6,6 +6,19 @@
 >
 > Redactado con apoyo de IA (Claude Code); el equipo debe revisarlo y poder defenderlo.
 
+## 0. Estado al 29-nov-2026
+
+Este archivo se escribió el 16-nov, cuando aún no había despliegue; las secciones siguientes se conservan como esa fotografía. Hoy la evidencia de AS-E3 está completa (página de Notion):
+
+| Evidencia exigida | Estado | Dónde |
+|---|---|---|
+| URL pública | `https://www.valoora.app` (PWA en Vercel, API en Render, base en Neon) | AS-E3 en Notion; ADR-012 |
+| Registro de la corrida del despliegue | Workflow «Despliegue» en verde en `main`: tres corridas del 17-nov y tres del 27 y 28-nov | AS-E3 en Notion; GitHub Actions |
+| Captura del registro y la comparación funcionando | Capturas 8, 9 y 10 del 28-nov: registro de Arroz blanco Diana 500 g en D1 a $1.990 y su comparación pública | AS-E3 en Notion |
+| Prueba de humo contra el desplegado | 29-nov: `pnpm smoke -- --solo-lectura` con `SMOKE_URL=https://www.valoora.app`, 7 de 7 en verde | AS-E5 en Notion |
+
+EC-04 (carga) sigue sin cumplirse en el despliegue: ver `docs/evidencia/EC-04.md`.
+
 ## 1. Qué cubre el borrador de Notion
 
 Según el resumen que Sara dio a JuanJo el 16-nov (mensaje, no verificado contra la página):
@@ -51,7 +64,7 @@ Son pruebas de integración con la API y componentes, **no** pruebas de navegado
 
 ## Evidencia pendiente
 
-La checklist de Sara en Notion (AS-E3, 16-nov) incluye, sin marcar, el ítem «Evidencia: URL pública, registro de la corrida del despliegue y captura del registro y la comparación funcionando». Es la evidencia que exige AS-E3 (y AS-E5): sin ella el entregable no está completo. Nada está desplegado todavía.
+La checklist de Sara en Notion (AS-E3, 16-nov) incluye, sin marcar, el ítem «Evidencia: URL pública, registro de la corrida del despliegue y captura del registro y la comparación funcionando». Es la evidencia que exige AS-E3 (y AS-E5): sin ella el entregable no está completo. Al 16-nov no había nada desplegado (resuelto: ver la sección 0).
 
 | Evidencia exigida | Estado |
 |---|---|
