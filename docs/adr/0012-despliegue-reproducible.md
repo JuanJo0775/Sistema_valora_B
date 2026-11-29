@@ -2,6 +2,7 @@
 
 - **Estado:** Aceptado
 - **Fecha:** 2026-11-16
+- **Fecha de aceptación:** 2026-11-16 (fecha de la decisión registrada en la base ADRs de Notion)
 - **Responsables:** PENDIENTE (equipo): la fuente no indica quién elaboró o revisó este ADR
 - **Escenarios relacionados:** EC-04
 - **Requisitos relacionados:** RNF-004, RNF-009, RNF-011

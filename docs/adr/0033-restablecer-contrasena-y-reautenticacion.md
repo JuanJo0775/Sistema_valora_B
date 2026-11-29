@@ -2,6 +2,7 @@
 
 - **Estado:** Aceptado (decisión del equipo, registrada el 23-nov-2026)
 - **Fecha:** 2026-11-22
+- **Fecha de aceptación:** 2026-11-22 (fecha de la decisión registrada en la base ADRs de Notion)
 - **Responsables:** integrante que dirige el backend; revisado por el equipo.
 - **Escenarios relacionados:** EC-08 (privacidad)
 - **Requisitos relacionados:** RNF-007, PR-15, Ley 1581 de 2012 (art. 8), ADR-013 (privacidad por diseño), ADR-014 (sesiones), ADR-029 (identidad propia, verificación de correo e inicio con Google), ADR-032 (eliminación de cuenta)

@@ -2,6 +2,7 @@
 
 - **Estado:** Aceptado (15-nov-2026; propuesto el 10-nov-2026)
 - **Fecha:** 2026-11-15
+- **Fecha de aceptación:** 2026-11-15 (fecha de la decisión registrada en la base ADRs de Notion)
 - **Responsables:** integrante que dirige el backend; pendiente de revisión del equipo. Redactado con apoyo de IA (Claude Code).
 - **Escenarios relacionados:** EC-01 (reconocer el producto y registrar rápido), EC-08 (privacidad)
 - **Requisitos relacionados:** RF-003, RF-015; ADR-007, ADR-011, ADR-012, ADR-013

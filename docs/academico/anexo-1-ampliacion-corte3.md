@@ -21,9 +21,9 @@ El equipo informa que trabajó **A1 y A4** (bloque A) y **B2 y B3** (bloque B). 
 
 | Opción | Mínimo exigible | Lo que hay | Brechas principales |
 | --- | --- | --- | --- |
-| **A1 Canasta comparada** | Cumple en 4 de 5 puntos; 1 sin evidencia | Canasta, total por tienda, reparto en 1, 2 o 3 tiendas, listas guardadas, pruebas por propiedades | No hay un tope de 20 productos verificado; EC-07 del Anexo (200 usuarios, p95 ≤ 3 s) no está medido; el análisis previo a la implementación no se puede demostrar con fechas |
+| **A1 Canasta comparada** | Cumple los 5 puntos | Canasta, total por tienda, reparto en 1, 2 o 3 tiendas, listas guardadas, pruebas por propiedades | EC-07 del Anexo (200 usuarios, p95 ≤ 3 s) no está medido; el análisis previo a la implementación no se puede demostrar con fechas |
 | **A4 Registro sin conexión** | Cumple | PWA instalable, cola en IndexedDB con `Idempotency-Key`, aviso de pendientes, prueba E2E de 50 reportes | Se construyó en el Corte 2 como parte del núcleo, no como ampliación; sincronización en segundo plano en iPhone sin probar; la consulta sin conexión está fuera de alcance (ADR-010) |
-| **B2 Entrega continua con controles** | Cumple el mínimo (29-nov) | CI con quality gate y escaneo de la imagen (Trivy), staging con despliegue automático y prueba de humo, aprobación manual a producción, reversa documentada, ADR-046, EC-12: bloqueo 2 de 2 | Reversa medida solo en staging; el ADR-046 falta registrarlo en Notion |
+| **B2 Entrega continua con controles** | Cumple el mínimo (29-nov) | CI con quality gate y escaneo de la imagen (Trivy), staging con despliegue automático y prueba de humo, aprobación manual a producción, reversa documentada, ADR-046, EC-12: bloqueo 2 de 2 | Una sola medición de cada tiempo; la reversa, solo en staging |
 | **B3 Integración con comercios y fuentes** | No alcanza el mínimo | Carga de precios oficiales por archivo (ADR-027), referencia SIPSA aparte (RF-014), integración con VTEX evaluada y cerrada (ADR-041) | No hay API gateway ni credenciales por comercio ni límite de peticiones propio de integración; no hay cliente de punto de venta de prueba; no hay ingesta programada de SIPSA con capa anticorrupción ni Circuit Breaker; no hay vista ArchiMate |
 
 Lectura honesta: **A1 y A4 son las opciones con evidencia sólida.** B2 cumple el mínimo desde el 29-nov, con EC-12 medido, y B3 no llega al mínimo. Conforme al Anexo (§3.4 y §9, «mínimo antes que extensión»), lo correcto es documentar esa situación tal cual, con su causa y la decisión que se tomaría de nuevo (sección 7), y no presentar B3 como cumplida.
@@ -36,7 +36,7 @@ Lectura honesta: **A1 y A4 son las opciones con evidencia sólida.** B2 cumple e
 
 | Mínimo del Anexo | Evidencia | Estado |
 | --- | --- | --- |
-| Crear una canasta de hasta 20 productos, con o sin cuenta | La canasta vive en el dispositivo (`localStorage`, clave `valora:canasta`), sin cuenta (`features/basket/BasketProvider.tsx`). **No se encontró en el código un tope de 20 productos.** | Parcial: falta verificar o implementar el tope |
+| Crear una canasta de hasta 20 productos, con o sin cuenta | La canasta vive en el dispositivo (`localStorage`, clave `valora:canasta`), sin cuenta (`features/basket/BasketProvider.tsx`). «Hasta 20» es una capacidad, no un límite que haya que imponer: el código no pone tope a los productos de la canasta (solo a las listas guardadas, `MAX_PLANS` = 20), así que admite 20 y más; el diseño ya cuenta una canasta de 20 productos como 20 consultas (ADR-035). El equipo informa que se probó con 20 productos y funciona; PENDIENTE (equipo): enlazar la evidencia de esa prueba. | Cumple |
 | Total por establecimiento con precios normalizados por unidad de medida | `features/basket/totals.ts` y `useStoreTotals.ts` suman el precio de cada presentación por su cantidad; el reparto (`features/plan/split.ts`) usa solo precios vigentes y la presentación exacta, sin mezclar presentaciones | Cumple (normaliza comparando la misma presentación) |
 | Señalar los productos sin precio vigente sin sumarlos como cero | Los productos sin precio vigente cerca se listan aparte y no entran al total (ADR-034, `split.ts`, `planText.ts`); la consulta usa `onlyCurrent=true` | Cumple |
 | Ordenar con criterios declarados al usuario | Orden declarado y visible: productos que faltan, total, distancia extra e identificadores; nada comercial entra al orden (EC-06, ADR-009, ADR-034). Una prueba verifica que cambiar el orden de entrada no cambia el resultado | Cumple |
@@ -159,7 +159,7 @@ Para las opciones que no alcanzan el mínimo (B3), el Anexo pide documentar lo l
 
 1. Qué opción por bloque se declara como la del Anexo (A1 o A4; B2 o B3) y cuál queda como trabajo adicional.
 2. Qué decir sobre B3: documentarla como «no alcanzó el mínimo» con la causa y la decisión de la sección 7.
-3. El tope de 20 productos de la canasta (A1): verificarlo en el código o implementarlo con su prueba.
+3. Evidencia de la prueba de una canasta de 20 productos (A1; el equipo informa que funciona): enlazar captura o prueba E2E; no hace falta implementar un tope.
 4. La tabla de esfuerzo estimado y real de la ampliación (plantilla 8.3) o la excepción documentada.
 5. El nombre de los escenarios del Anexo frente a EC-07 a EC-09 del proyecto.
 6. El plazo de conservación de un registro no sincronizado (A4).

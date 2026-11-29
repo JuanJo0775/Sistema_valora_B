@@ -2,6 +2,7 @@
 
 - **Estado:** Aceptado (confirmación del equipo: 2026-11-28; reunión con el docente realizada, fecha no informada)
 - **Fecha:** 2026-11-26 (grill del 21-nov-2026 y precisiones al construir B6 el 22-nov; ajustado al código)
+- **Fecha de aceptación:** 2026-11-26 (fecha de la decisión registrada en la base ADRs de Notion)
 - **Responsables:** equipo de backend; revisión con el docente confirmada por el equipo, sin cambios a la decisión (fecha de reunión no informada).
 - **Escenarios relacionados:** EC-06, EC-05
 - **Requisitos relacionados:** RF-017 (RN1 a RN5), RNF-006. Mantiene ADR-009; ajusta ADR-015 (se retira `PromocionVencida`).

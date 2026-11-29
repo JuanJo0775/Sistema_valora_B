@@ -2,6 +2,7 @@
 
 - **Estado:** Aceptado (confirmación del equipo: 2026-11-28; revisión con el docente sin cambios, fecha no informada)
 - **Fecha:** 2026-11-25
+- **Fecha de aceptación:** 2026-11-24 (fecha de la decisión registrada en la base ADRs de Notion)
 - **Responsables:** equipo de backend; revisión con el docente confirmada por el equipo, sin cambios a la decisión (fecha de reunión no informada).
 - **Escenarios relacionados:** EC-02 (vigencia), EC-03 (confiabilidad), EC-05 (evolución), EC-06 (fuente visible), EC-08 (privacidad)
 - **Requisitos relacionados:** RF-008, RF-009, RF-010, ADR-008 (oficial frente a reportado), ADR-009 (neutralidad), ADR-013 (privacidad), ADR-041 (cierre de la integración con Olímpica)
