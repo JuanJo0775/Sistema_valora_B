@@ -83,4 +83,8 @@ describe('configureApp y las cabeceras de seguridad (EC-08)', () => {
   it('la respuesta no revela que el servidor es Express', async () => {
     expect((await headersOf('/v1/ip'))['x-powered-by']).toBeUndefined();
   });
+
+  it('el navegador no adivina el tipo de contenido (nosniff)', async () => {
+    expect((await headersOf('/v1/ip'))['x-content-type-options']).toBe('nosniff');
+  });
 });
