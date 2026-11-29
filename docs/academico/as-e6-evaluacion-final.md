@@ -25,9 +25,9 @@ Medidas y umbrales tomados de la base de escenarios de Notion. «Cumple» solo c
 | EC-05 | Modificabilidad | Desviación de esfuerzo ≤ 30 %; 0 dependencias del núcleo hacia `commerce`; límites del núcleo sin cambios | `pnpm depcheck`; AS-E4 §4 y §6.3.1 | 0 violaciones; 38 h reales; **sin estimación previa** | **Cumple en dependencias; desviación no calculable** |
 | EC-06 | Neutralidad del orden | 100 % de casos con orden idéntico con y sin promociones; promociones aparte y etiquetadas | `compare-product.spec.ts` («los resultados son idénticos con y sin promociones (ADR-009)»); `neutral-ranking.spec.ts` | Pruebas en verde en la CI; demostración en producción, AS-E5 captura 2 | **Cumple** |
 | EC-07 | Sincronización sin conexión | 100 % de 50 registros, 0 duplicados, p95 ≤ 60 s | `docs/calidad/sincronizacion-ec07.md` (15-nov) | 50 de 50; 0 duplicados; p95 entre 0,8 y 1,8 s | **Cumple** |
-| EC-08 | Seguridad y privacidad | 100 % de accesos no autorizados rechazados (≥ 20 por rol); 0 datos personales públicos; 0 coordenadas; 0 hallazgos críticos o altos sin tratar | `matriz-autorizacion.md` (85 casos); `privacidad-ec08.md`; escaneo de la sección 2.1 | 85 de 85 casos; 0 datos personales; 0 coordenadas; dependencias de producción sin vulnerabilidades; escaneo dinámico sin correr | **Cumple en autorización y privacidad; escaneo dinámico pendiente** (ver 2.1) |
+| EC-08 | Seguridad y privacidad | 100 % de accesos no autorizados rechazados (≥ 20 por rol); 0 datos personales públicos; 0 coordenadas; 0 hallazgos críticos o altos sin tratar | `matriz-autorizacion.md` (85 casos); `privacidad-ec08.md`; escaneo de la sección 2.1 | 85 de 85 casos; 0 datos personales; 0 coordenadas; dependencias de producción sin vulnerabilidades; ZAP sin hallazgos críticos, altos ni medios (4 bajos) | **Cumple** (ver 2.1) |
 
-**Resumen:** 4 cumplen (EC-02, 03, 06, 07), 2 cumplen en parte (EC-05 y EC-08), 1 no cumple (EC-04) y 1 está pendiente (EC-01).
+**Resumen:** 5 cumplen (EC-02, 03, 06, 07 y 08), 1 cumple en parte (EC-05), 1 no cumple (EC-04) y 1 está pendiente (EC-01).
 
 ### 2.1 Escaneo de seguridad (EC-08, 29-nov-2026)
 
@@ -40,13 +40,20 @@ Medidas y umbrales tomados de la base de escenarios de Notion. «Cumple» solo c
 
 Las 8 moderadas están en herramientas de desarrollo y compilación, que no van en la imagen de producción. Ninguna es crítica ni alta. Tratamiento: actualizar esas herramientas cuando sus versiones lo permitan; no bloquean el despliegue.
 
-**Escaneo dinámico (OWASP ZAP): no se ejecutó.** El 29-nov se intentó correr `zap-api-scan.py` (imagen `ghcr.io/zaproxy/zaproxy:stable`) con `docs/openapi.yaml` contra la API local, pero el motor de Docker Desktop no arrancó en el equipo. Queda `PENDIENTE (equipo)`. Comando, con la API en `http://localhost:3000` y desde la raíz del backend:
+**Escaneo dinámico (OWASP ZAP, 29-nov-2026).** `zap-api-scan.py` (imagen `ghcr.io/zaproxy/zaproxy:stable`) con `docs/openapi.yaml` contra la API **local** (rama `dev`), no contra producción, para no cargar el plan gratuito de Render. Resultado: **0 fallos, 116 reglas aprobadas y 4 avisos de riesgo bajo**; ningún hallazgo crítico, alto ni medio en Valora.
+
+| Aviso (riesgo) | Rutas | Tratamiento |
+|---|---|---|
+| Falta `X-Content-Type-Options: nosniff` (bajo) | Lecturas públicas, por ejemplo `/v1/categories` y `/v1/health` | Agregar la cabecera en la API |
+| `X-Powered-By: Express` revela el servidor (bajo) | Todas; también sale en producción (comprobado en `https://www.valoora.app/v1/featured-products`) | Quitarla en la API |
+| Falta `Cross-Origin-Resource-Policy` (bajo) | Lecturas públicas | Agregarla en la API |
+| Tipo de contenido inesperado (bajo) | `GET /v1/auth/google/start` | Es la redirección a Google, esperada; sin cambio |
+
+Los avisos de riesgo medio del informe (CSP, integridad de subrecursos) son de `accounts.google.com`, al que ZAP llegó siguiendo esa redirección; no son de Valora y quedan fuera del alcance. Comando, con la API en `http://localhost:3000` y desde la raíz del backend:
 
 ```bash
 docker run --rm -v "$PWD/docs:/zap/wrk" ghcr.io/zaproxy/zaproxy:stable \n  zap-api-scan.py -t /zap/wrk/openapi.yaml -f openapi -O http://host.docker.internal:3000 -r zap-informe.html
 ```
-
-Se corre en local y no contra producción, para no cargar el plan gratuito de Render.
 
 ## 3. Riesgos, puntos de sensibilidad y trade-offs
 
