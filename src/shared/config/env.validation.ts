@@ -175,9 +175,26 @@ function emptyAsAbsent({ value }: { value: unknown }): unknown {
 const RESERVED_HOST = /(^|\.)(example|test|invalid|localhost)$|(^|\.)example\.(com|net|org)$/;
 
 function isVapidContact(subject: string): boolean {
-  const mail = /^mailto:[^\s@]+@([^\s@]+\.[^\s@]+)$/.exec(subject);
-  const host = mail?.[1] ?? (subject.startsWith('https://') ? safeHost(subject) : undefined);
+  const host =
+    mailtoHost(subject) ?? (subject.startsWith('https://') ? safeHost(subject) : undefined);
   return host !== undefined && !RESERVED_HOST.test(host.toLowerCase());
+}
+
+// El dominio de «mailto:parte-local@dominio», sin expresión regular con backtracking (SonarQube
+// S8786): una sola @, sin espacios y un punto en el dominio que no esté al principio ni al final.
+function mailtoHost(subject: string): string | undefined {
+  const prefix = 'mailto:';
+  if (!subject.startsWith(prefix)) return undefined;
+  const parts = subject.slice(prefix.length).split('@');
+  if (parts.length !== 2) return undefined;
+  const [local = '', domain = ''] = parts;
+  if (local === '' || hasWhitespace(local) || hasWhitespace(domain)) return undefined;
+  const dot = domain.indexOf('.', 1);
+  return dot !== -1 && dot < domain.length - 1 ? domain : undefined;
+}
+
+function hasWhitespace(text: string): boolean {
+  return /\s/.test(text);
 }
 
 function safeHost(address: string): string | undefined {
