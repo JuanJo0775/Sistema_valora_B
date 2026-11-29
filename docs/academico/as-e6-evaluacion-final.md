@@ -59,7 +59,7 @@ Se corre en local y no contra producción, para no cargar el plan gratuito de Re
 | R3 | El tiempo de registro no se midió con usuarios | EC-01 | Abierto | MC-E4 |
 | R4 | Sincronización en segundo plano en iPhone no probada: el envío puede ocurrir solo al abrir la app | EC-07, EC-01 | Abierto | Notion «Arquitectura y stack» §15 |
 | R5 | Grupos de reportes falsos espaciados en el tiempo no se detectan por coordinación | EC-03 | Aceptado y documentado | `deteccion-anomalos.md` |
-| R6 | `src/moderation` suma colas del núcleo y de `commerce`; si se lee como parte del núcleo, violaría EC-05 | EC-05 | Mitigado: vive fuera de `src/modules` como capa de composición (regla 8 de `.claude/rules/arquitectura-monolito-modular.md`), falta la confirmación del equipo | AS-E4 §1.1 |
+| R6 | `src/moderation` suma colas del núcleo y de `commerce`; si se lee como parte del núcleo, violaría EC-05 | EC-05 | Mitigado: vive fuera de `src/modules` como capa de composición y solo la importa `AppModule` (regla 10 de `docs/ARCHITECTURE.md`); falta la confirmación del equipo | AS-E4 §1.1 |
 | R7 | Datos de prueba visibles en producción («Tienda Prueba QA Comerciante») | EC-03 | Justificado | AS-E5 |
 
 Riesgos que ya no aplican: el despliegue sin decidir (ADR-012 aceptado y desplegado), «sin Docker» en el diagrama 12 (regenerado en B#298), imágenes en disco efímero (Supabase Storage, ADR-022), contrato preliminar (`openapi.yaml` 0.13.0).
@@ -119,7 +119,7 @@ No se reconstruye una estimación después de los hechos: no serviría como evid
 
 | Pieza | Dónde | Estado |
 |---|---|---|
-| Estilo, módulos y reglas de dependencia | `docs/ARCHITECTURE.md` | Al día hasta la regla 8 (`notifications`). La regla de `src/moderation` está en `.claude/rules/arquitectura-monolito-modular.md` pero aún no en `ARCHITECTURE.md` |
+| Estilo, módulos y reglas de dependencia | `docs/ARCHITECTURE.md` | Al día: reglas 1 a 10, con `nucleo-no-conoce-commerce` (9) y `src/moderation` como capa de composición (10), agregadas el 29-nov-2026 |
 | C4 (contexto, contenedores, componentes), secuencias, despliegue, evolución | `docs/diagramas/` | Fuentes v2 al 26-nov; imágenes regeneradas el 28-nov (B#298) |
 | Contrato REST | `docs/openapi.yaml` | Versión 0.13.0, sin la marca «preliminar» (B#304) |
 | Registro de ADR | Base ADRs de Notion (fuente del estado) y `docs/adr/` | 45 ADR: 39 aceptados y 6 propuestos (023, 024 y 037 a 040) al 28-nov |
@@ -134,7 +134,7 @@ No se reconstruye una estimación después de los hechos: no serviría como evid
 - [x] Riesgos, puntos de sensibilidad y trade-offs, al día.
 - [x] Comparación de esfuerzo estimado y real (EC-05), con la brecha documentada.
 - [ ] Decisiones que se cambiarían y por qué: el equipo elige (sección 6).
-- [ ] Arquitectura final y ADR completos: falta la regla de `src/moderation` en `ARCHITECTURE.md` y la decisión sobre los 6 ADR propuestos.
+- [ ] Arquitectura final y ADR completos: falta la decisión sobre los 6 ADR propuestos.
 - [ ] Revisión y aprobación del equipo.
 
 ## 9. Fuentes de referencia
