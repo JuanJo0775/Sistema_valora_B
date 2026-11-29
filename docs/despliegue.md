@@ -232,7 +232,7 @@ El límite es de **15 minutos** (EC-12): si se pasa, la corrida falla. La espera
 
 Cada vez que `dev` se lleva a `main` (pull request con merge commit) es una versión nueva, en los dos repositorios:
 
-1. Antes del merge, decidir el número con SemVer: cambio de contrato o ruptura sube la mayor, funcionalidad nueva la menor, corrección la de parche (la última es `v0.2.0`).
+1. Antes del merge, decidir el número con SemVer: cambio de contrato o ruptura sube la mayor, funcionalidad nueva la menor, corrección la de parche (la última se consulta con `gh release list`).
 2. Hacer el merge de `dev` a `main`. El push dispara `Despliegue`, que pide aprobación en el entorno `produccion`.
 3. Cuando el despliegue termine bien y `GET /v1/health` responda, crear la etiqueta y la publicación sobre ese commit de `main`: `gh release create vX.Y.Z --target main --generate-notes --title "vX.Y.Z — resumen corto"`.
 4. En el frontend se hace lo mismo con su propia numeración.
@@ -246,7 +246,7 @@ Cada vez que `dev` se lleva a `main` (pull request con merge commit) es una vers
 
 **Pasos para revertir la API:** (1) Render, `valora-api`, «Deploys», elegir el último despliegue correcto y «Rollback»; (2) comprobar que `/v1/health` muestra el commit anterior; (3) correr `bash .github/scripts/prueba-humo.sh <dirección de la API> https://www.valoora.app`; (4) revertir el cambio en `main` por pull request, para que el siguiente despliegue no lo vuelva a poner.
 
-**Tiempo de reversa:** `PENDIENTE (equipo)`: **sin medir** al 29-nov-2026. Se mide sobre staging (paso 6 de [despliegue-staging-pendientes.md](despliegue-staging-pendientes.md)).
+**Tiempo de reversa:** **24 segundos** desde el clic en «Rollback» hasta que `/v1/health` sirvió la versión anterior, sin respuestas fallidas (medido sobre staging el 29-nov-2026, [evidencia/EC-12.md](evidencia/EC-12.md)). En producción no se ha medido. El «Rollback» de Render también restaura las variables de entorno que cambiaron entre los dos despliegues: revísalas después.
 
 ## Riesgos conocidos (ADR-012)
 

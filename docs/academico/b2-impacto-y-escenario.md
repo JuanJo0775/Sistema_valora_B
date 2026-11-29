@@ -30,4 +30,8 @@ Las horas estimadas son una propuesta redactada con apoyo de IA: `PENDIENTE (equ
 | Código de la aplicación (`src/`) | sin cambio | 0 | | |
 | **Total** | | **10** | | |
 
+## Cierre (29-nov-2026)
+
+EC-12 cumplido: 2 de 2 cambios defectuosos bloqueados, staging en 63 s y reversa en 24 s ([EC-12.md](../evidencia/EC-12.md)). `PENDIENTE (equipo)`: anotar el esfuerzo real por componente.
+
 Redactado con apoyo de IA (Claude Code); el equipo debe revisarlo y poder defenderlo.

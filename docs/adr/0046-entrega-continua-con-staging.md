@@ -1,8 +1,8 @@
 # ADR-046: Entrega continua con escaneo de la imagen y staging automático
 
-- **Estado:** Propuesto
+- **Estado:** Aceptado (29-nov-2026, con la evidencia de `docs/evidencia/EC-12.md`). `PENDIENTE (equipo)`: registrarlo en la base ADRs de Notion.
 - **Fecha:** 2026-11-29
-- **Responsables:** integrante que dirige el despliegue; pendiente de revisión y aceptación del equipo.
+- **Responsables:** integrante que dirige el despliegue, quien lo aceptó el 29-nov-2026.
 - **Escenarios relacionados:** EC-12 del Anexo 1 (bloqueo del pipeline y llegada a staging)
 - **Requisitos relacionados:** RNF-009; ADR-012 (despliegue en Render, Neon y Vercel), ADR-031 (ancho de banda)
 
@@ -63,7 +63,7 @@ Fuera de alcance: canary o blue-green, orquestador, datos de prueba en staging, 
 
 `PENDIENTE (equipo)`: contrastar las condiciones vigentes de la regla de SonarQube con los umbrales del plan de aseguramiento de calidad (Modelos de Calidad) y anotarlas aquí.
 
-**¿Cómo se revierte un despliegue defectuoso y en cuánto tiempo?** Con «Rollback» en Render (API) y «Instant Rollback» en Vercel (frontend); la base se restaura dentro de las 6 horas de historial de Neon. El procedimiento está en `docs/despliegue.md`. **El tiempo no se ha medido** al 29-nov-2026; se mide sobre staging.
+**¿Cómo se revierte un despliegue defectuoso y en cuánto tiempo?** Con «Rollback» en Render (API) y «Instant Rollback» en Vercel (frontend); la base se restaura dentro de las 6 horas de historial de Neon. El procedimiento está en `docs/despliegue.md`. Medido el 29-nov-2026 sobre staging: **24 segundos** desde el clic hasta servir la versión anterior, sin respuestas fallidas. No se midió en producción ni en Vercel.
 
 **¿Staging se reconstruye desde cero sin pasos manuales?** **No del todo.** Son automáticos el esquema de la base (migraciones sobre una base vacía) y cada despliegue. Son manuales, una sola vez: aplicar Terraform, crear el servicio en Render, cargar los secretos y variables del entorno `staging` y marcar `Imagen` como requerido. Ver `docs/despliegue-staging-pendientes.md`.
 
@@ -75,7 +75,7 @@ Fuera de alcance: canary o blue-green, orquestador, datos de prueba en staging, 
 
 ## Verificación
 
-`docs/evidencia/EC-12.md`: un pull request con una prueba rota y otro con una vulnerabilidad crítica en la imagen, ambos con la mezcla bloqueada, y la duración de una corrida de `staging.yml` (meta: 15 minutos o menos).
+`docs/evidencia/EC-12.md` (29-nov-2026): #314 (prueba rota) y #315 (vulnerabilidad crítica en la imagen) quedaron con la mezcla bloqueada, 2 de 2; un cambio válido llegó a staging en **63 segundos** (meta: 15 minutos o menos); la reversa tardó **24 segundos**.
 
 ## Referencias
 

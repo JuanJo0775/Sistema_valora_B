@@ -11,7 +11,7 @@ El repositorio ya trae el pipeline (`staging.yml`), el servicio en `render.yaml`
 | 3. Entorno `staging` en GitHub con sus dos secretos y `API_URL` | Hecho |
 | 4. Check requerido `Imagen` | Hecho |
 | 5. Revisor obligatorio en `produccion` | Hecho |
-| 6. Medir la reversa | Pendiente |
+| 6. Medir la reversa | Hecho: 24 s ([evidencia/EC-12.md](evidencia/EC-12.md)) |
 | Contraseña propia para `valora_owner` en la rama `staging` | `PENDIENTE (equipo)`: confirmar |
 | Importar los recursos de staging en Terraform | `PENDIENTE (equipo)` |
 

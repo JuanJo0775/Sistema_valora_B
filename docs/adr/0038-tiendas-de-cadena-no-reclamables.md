@@ -1,7 +1,8 @@
 # ADR-038: Las tiendas de cadena no se reclaman y el supermercado pasa por moderación
 
-- **Estado:** Propuesto
+- **Estado:** Aceptado (decisión del equipo; evidencia en la sección «Aceptación y evidencia — 29-nov-2026»)
 - **Fecha:** 2026-11-24
+- **Fecha de aceptación:** 2026-11-25 (fecha de la decisión registrada en la base ADRs de Notion)
 - **Responsables:** integrante que dirige el backend; pendiente de revisión del equipo.
 - **Escenarios relacionados:** EC-08 (privacidad), RN5 de detección de reportes anómalos
 - **Requisitos relacionados:** RF-015 (registro del comercio), RF-016 (precios oficiales), D2 y D3 del grill del módulo comercial (`docs/decisiones/epic-8-modulo-comercial/`), ADR-015 (outbox), ADR-021 (esquema por módulo)
@@ -55,3 +56,14 @@ Una revisión de seguridad mostró que la regla se evitaba proponiendo una tiend
 1. `POST /v1/commerce/claims` con `newEstablishment` aplica `claimPathFor(name, type)` antes de crear la propuesta y de guardar la solicitud: si es `cadena` responde **422 `CHAIN_STORE_NOT_CLAIMABLE`**, con el mismo contrato, y no deja propuesta ni solicitud. El tipo `descuento` por sí solo cuenta como cadena; «Panadería D10» no.
 2. Basta con comprobarlo al proponer: la propuesta que nace de un reclamo no se puede aprobar sin pasar por ese camino. Las propuestas de tienda sin reclamo (`POST /establishment-proposals`) no tienen dueño, así que pueden llevar nombre de cadena. Queda un caso de moderación: fusionar la propuesta de un reclamo con una tienda existente (`fusionar`) la verifica en esa tienda; la decide una persona y no se comprueba la cadena de destino.
 3. **Decidir un reclamo es atómico.** `aprobar` y `rechazar` actualizan la solicitud solo si sigue `pre_aprobado` (de esa cuenta y tienda) y el caso solo si sigue `pendiente`, con `RETURNING`. Si alguna escritura no cambia nada, se lanza `MerchantCaseNotFoundError` (404 «el caso no existe o ya se decidió»), la transacción se deshace y no se publica `MerchantVerified`. Dos moderadores a la vez, o una revocación entre la lectura y la escritura, no pueden verificar dos veces ni verificar un reclamo que ya no está pre-aprobado.
+
+
+## Aceptación y evidencia — 29-nov-2026
+
+Este ADR figuraba «Propuesto» en el repositorio y «Aceptado» en la base ADRs de Notion. El equipo pidió sincronizarlos, y **se acepta con la evidencia que sigue, no por trámite**. La fecha original del ADR (24-nov-2026) se conserva; la fecha de la aceptación formal no consta en el repositorio y se deja a confirmar por el equipo.
+
+- **Implementación:** `src/domain/chain-store.ts` (`isChainStore`, lista `CHAIN_NAMES`) y `claim-establishment.ts`: cadena → 422 `CHAIN_STORE_NOT_CLAIMABLE`; supermercado que no es de cadena → `pre_aprobado` y caso «reclamo»; barrio y minimercado → verificación por cercanía de 50 m.
+- **Pruebas:** `src/domain/chain-store.spec.ts`, `claim-establishment.spec.ts`, `initial-prices.spec.ts` (usa `isChainStore`) y la integración `test/integration/commerce-claims-http.spec.ts`; contrato en `docs/openapi.yaml`.
+- **Commits:** `c2cad344` y `5cd96b94` (ADR, contrato y matriz), `855f7342` (decidir un reclamo es atómico y la tienda nueva de cadena tampoco se reclama).
+- **CI:** las pruebas del backend (1.932 al 29-nov-2026) pasan en la CI de `dev`, y el cambio llegó a `main` en el release v0.13.0 con el workflow «Despliegue» y la prueba de humo en verde (AS-E5).
+- **Límites declarados:** Se mantienen sus consecuencias negativas: una cadena fuera de la lista se verifica como barrio, un negocio de barrio llamado «Metro» no se puede reclamar y el rechazo de un reclamo no bloquea volver a reclamar. La aceptación cubre la decisión y su implementación probada; no afirma que sus brechas estén resueltas.
