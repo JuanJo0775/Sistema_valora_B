@@ -19,6 +19,10 @@ RUN pnpm build
 FROM base AS deps
 RUN pnpm install --frozen-lockfile --prod --ignore-scripts
 
+# EC-12, a propósito: minimist 0.0.8 tiene CVE-2021-44906 (CRITICAL, con corrección). No mezclar.
+FROM node:22-slim AS vulnerable
+RUN npm install --prefix /opt/ec12 minimist@0.0.8
+
 FROM node:22-slim AS runtime
 # Parches de Debian publicados después de la imagen base (job Imagen de la CI, ADR-046). Se quitan npm y
 # corepack: la API solo ejecuta node, y las dependencias de npm traen vulnerabilidades propias.
@@ -32,6 +36,7 @@ WORKDIR /app
 COPY package.json ./
 COPY --from=deps /app/node_modules ./node_modules
 COPY --from=build /app/dist ./dist
+COPY --from=vulnerable /opt/ec12 /opt/ec12
 # La semilla (node dist/seed.js) lee los CSV de seed/.
 COPY seed ./seed
 # Carpeta de fotos (ADR-020). Render la borra en cada despliegue: almacenamiento definitivo pendiente.
