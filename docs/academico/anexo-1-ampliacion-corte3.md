@@ -17,11 +17,11 @@ Reglas que importan para documentar (Anexo, §3 y §7):
 
 ## 2. Resumen de lo aplicado
 
-El equipo informa que trabajó **A1 y A4** (bloque A) y **B2 y B3** (bloque B). El Anexo exige una por bloque; **decisión del equipo:** cuál de cada par se declara como «la opción del Anexo» y cuál se presenta como trabajo adicional. La tabla resume cuánto del mínimo exigible tiene evidencia hoy.
+El equipo trabajó **A1, A4, B2 y B3**. **Decisión del equipo (29-nov-2026):** declara **A1, A4 y B2** como sus opciones del Anexo (dos del bloque A y una del bloque B); **B3 se intentó, pero no se logró por bloqueos externos** (sección 6) y se presenta como trabajo adicional. El Anexo pide una por bloque, así que una de las dos del bloque A excede lo exigido. La tabla resume cuánto del mínimo exigible tiene evidencia.
 
 | Opción | Mínimo exigible | Lo que hay | Brechas principales |
 | --- | --- | --- | --- |
-| **A1 Canasta comparada** | Cumple los 5 puntos | Canasta, total por tienda, reparto en 1, 2 o 3 tiendas, listas guardadas, pruebas por propiedades | EC-07 del Anexo (200 usuarios, p95 ≤ 3 s) no está medido; el análisis previo a la implementación no se puede demostrar con fechas |
+| **A1 Canasta comparada** | Cumple los 5 puntos | Canasta, total por tienda, reparto en 1, 2 o 3 tiendas, listas guardadas, pruebas por propiedades | Anexo-EC-07 (200 usuarios, p95 ≤ 3 s) no está medido; el análisis previo a la implementación no se puede demostrar con fechas |
 | **A4 Registro sin conexión** | Cumple | PWA instalable, cola en IndexedDB con `Idempotency-Key`, aviso de pendientes, prueba E2E de 50 reportes | Se construyó en el Corte 2 como parte del núcleo, no como ampliación; sincronización en segundo plano en iPhone sin probar; la consulta sin conexión está fuera de alcance (ADR-010) |
 | **B2 Entrega continua con controles** | Cumple el mínimo (29-nov) | CI con quality gate y escaneo de la imagen (Trivy), staging con despliegue automático y prueba de humo, aprobación manual a producción, reversa documentada, ADR-046, EC-12: bloqueo 2 de 2 | Una sola medición de cada tiempo; la reversa, solo en staging |
 | **B3 Integración con comercios y fuentes** | No alcanza el mínimo | Carga de precios oficiales por archivo (ADR-027), referencia SIPSA aparte (RF-014), integración con VTEX evaluada y cerrada (ADR-041) | No hay API gateway ni credenciales por comercio ni límite de peticiones propio de integración; no hay cliente de punto de venta de prueba; no hay ingesta programada de SIPSA con capa anticorrupción ni Circuit Breaker; no hay vista ArchiMate |
@@ -36,7 +36,7 @@ Lectura honesta: **A1 y A4 son las opciones con evidencia sólida.** B2 cumple e
 
 | Mínimo del Anexo | Evidencia | Estado |
 | --- | --- | --- |
-| Crear una canasta de hasta 20 productos, con o sin cuenta | La canasta vive en el dispositivo (`localStorage`, clave `valora:canasta`), sin cuenta (`features/basket/BasketProvider.tsx`). «Hasta 20» es una capacidad, no un límite que haya que imponer: el código no pone tope a los productos de la canasta (solo a las listas guardadas, `MAX_PLANS` = 20), así que admite 20 y más; el diseño ya cuenta una canasta de 20 productos como 20 consultas (ADR-035). El equipo informa que se probó con 20 productos y funciona; PENDIENTE (equipo): enlazar la evidencia de esa prueba. | Cumple |
+| Crear una canasta de hasta 20 productos, con o sin cuenta | La canasta vive en el dispositivo (`localStorage`, clave `valora:canasta`), sin cuenta (`features/basket/BasketProvider.tsx`). «Hasta 20» es una capacidad, no un límite que haya que imponer: el código no pone tope a los productos de la canasta (solo a las listas guardadas, `MAX_PLANS` = 20), así que admite 20 y más; el diseño ya cuenta una canasta de 20 productos como 20 consultas (ADR-035). El equipo informa que se probó con 20 productos y funciona; en el repositorio no hay una prueba automatizada con 20 productos en la canasta (las pruebas de 20 son de listas guardadas: `savedPlan.spec.ts` y `canasta-pantallas.e2e.ts`); PENDIENTE (equipo): enlazar la evidencia de esa prueba manual (captura o archivo). | Cumple |
 | Total por establecimiento con precios normalizados por unidad de medida | `features/basket/totals.ts` y `useStoreTotals.ts` suman el precio de cada presentación por su cantidad; el reparto (`features/plan/split.ts`) usa solo precios vigentes y la presentación exacta, sin mezclar presentaciones | Cumple (normaliza comparando la misma presentación) |
 | Señalar los productos sin precio vigente sin sumarlos como cero | Los productos sin precio vigente cerca se listan aparte y no entran al total (ADR-034, `split.ts`, `planText.ts`); la consulta usa `onlyCurrent=true` | Cumple |
 | Ordenar con criterios declarados al usuario | Orden declarado y visible: productos que faltan, total, distancia extra e identificadores; nada comercial entra al orden (EC-06, ADR-009, ADR-034). Una prueba verifica que cambiar el orden de entrada no cambia el resultado | Cumple |
@@ -60,7 +60,7 @@ Decisiones relacionadas: ADR-035 (consulta por municipio y cercanía calculada e
 - **Pruebas de extremo a extremo:** `canasta-pantallas`, `plan-pantallas`, `plan-guardado`, `listas-guardadas`, `presencia-listas`, `sin-conexion` (carpeta `e2e/`).
 - **Backend:** sin cambios de contrato OpenAPI (decisión de ADR-034, alternativa A).
 
-### 3.4 Escenario de referencia del Anexo (EC-07 del Anexo): no medido
+### 3.4 Escenario de referencia del Anexo (Anexo-EC-07): no medido
 
 Medida del Anexo: p95 ≤ 3 s con 200 usuarios concurrentes consultando canastas de 20 productos, y productos sin precio vigente señalados en el 100 % de los casos. **No hay una prueba de carga de canastas.** Lo que existe: carga de la comparación por producto (EC-04, `docs/evidencia/EC-04-local.md`: con 200 usuarios, p95 de 122 ms y 0 % de errores en local) y la señalización de productos sin precio, cubierta por pruebas unitarias. Una canasta de 20 productos genera hasta 20 consultas de comparación (una por producto), de modo que la medida del Anexo se puede estimar a partir de EC-04, pero **no se debe declarar medida**. PENDIENTE (equipo): correr un k6 de canasta o documentar la equivalencia.
 
@@ -85,7 +85,7 @@ Medida del Anexo: p95 ≤ 3 s con 200 usuarios concurrentes consultando canastas
 | --- | --- |
 | ¿Qué fecha de vigencia tiene un precio registrado sin conexión? | La **hora real de observación**, separada de la de sincronización; un reporte tardío nunca reemplaza a uno más reciente del mismo producto y tienda (ADR-010, RNF-002) |
 | ¿Qué pasa si el mismo precio se reporta en línea y desde la cola de otro dispositivo? | Se acepta un reporte por cuenta, producto y tienda por hora; el segundo recibe 409 (RF-012, verificado en la prueba de humo) |
-| ¿Cuánto tiempo se conserva un registro no sincronizado antes de descartarlo? | **PENDIENTE (equipo):** `docs/OFFLINE_FIRST.md` no fija un plazo; documentar la regla vigente del código o decidirla |
+| ¿Cuánto tiempo se conserva un registro no sincronizado antes de descartarlo? | **Regla vigente, verificada en el código del frontend:** no hay plazo ni purga automática. La cola (`src/pwa/reportQueue.ts`) solo agrega, lista, envía y descarta (`discard`) cuando la persona lo pide; un registro `pendiente` se reintenta con la misma `Idempotency-Key` hasta que se envía, y uno `requiere_atencion` (400, 409, 422, 429 o correo sin verificar) no se reenvía y espera a que la persona lo descarte. `docs/OFFLINE_FIRST.md` (repositorio del frontend) tampoco fija un plazo. **PENDIENTE (equipo):** decidir si se quiere un plazo máximo; hoy no existe |
 
 ### 4.3 Evidencia del escenario
 
@@ -128,7 +128,19 @@ Instalabilidad del proyecto (RNF-009): «cumple en parte»; la meta es 3 desplie
 
 **Lo que sí se hizo en la dirección de B3:** la carga masiva de precios oficiales (ADR-027), la referencia SIPSA separada del orden, el puerto de fuentes externas con el estudio y cierre de la integración con VTEX (ADR-041: no se automatiza la extracción de precios de terceros sin autorización escrita, por la Ley 155 de 1959, la Ley 1340 de 2009 y los términos de uso de la fuente) y el precio en línea como fuente aparte (ADR-042). Ese cierre es una **decisión documentada y razonada**, que el Anexo valora (§3.4), pero no sustituye el mínimo exigible.
 
-Escenario EC-13 del Anexo (500 precios por la API de integración con la fuente externa caída): **no medido**.
+**Trazabilidad de los intentos (por qué B3 no alcanzó el mínimo).**
+
+| Intento | Qué pasó | Evidencia |
+| --- | --- | --- |
+| Precios en línea de Olímpica por VTEX (piloto del 23 y 24-nov, PR #241, #243, #248, #249) | Se retiró el 25-nov: sus términos prohíben acceder o monitorear el contenido con programas (cláusula 2.4.1) y solo cambian con contrato firmado (2.2); no hay API pública ni licencia | ADR-041, `docs/decisiones/olimpica-vtex/` |
+| Ara | No se consulta: su `robots.txt` impide la lectura de precios | Página de diseño del plan de compra, anexo de la semilla |
+| Fuente pública oficial (SIPSA) | Solo como referencia mayorista por carga manual verificada; no se pudo integrar una API programable de ingesta diaria | ADR-011, RF-014 |
+| Cualquier fuente automatizada de un tercero | Sin autorización escrita no se escribe código | ADR-041, punto 3 |
+| Precio en línea como fuente aparte | Modelo y endpoint listos pero apagados (`ONLINE_OFFERS_ENABLED` falso) hasta tener una fuente autorizada | ADR-042 |
+
+El equipo **intentó** B3 y **no la logró por bloqueos externos**: sin una fuente autorizada no se pueden construir la ingesta programada con capa anticorrupción y Circuit Breaker ni el escenario de la fuente caída. El gateway, las credenciales por comercio y el cliente de punto de venta no dependen de una fuente externa: no se hicieron por plazo.
+
+Escenario Anexo-EC-13 (500 precios por la API de integración con la fuente externa caída): **no medido**.
 
 ## 7. Decisión que se tomaría de nuevo y causa (Anexo §3.4)
 
@@ -141,29 +153,45 @@ Para las opciones que no alcanzan el mínimo (B3), el Anexo pide documentar lo l
 
 | Exigencia | Estado |
 | --- | --- |
-| Análisis de impacto y estimación de esfuerzo de la ampliación, **antes del primer commit de implementación** | **No demostrable para A1.** El primer commit de `features/plan` es del 17-nov (21:52); la página de diseño de Notion tiene su última edición el 17-nov a las 23:45, y el ADR-034 se agregó al repositorio el 22-nov (aceptado el 23-nov). La tabla de esfuerzo estimado y real (plantilla 8.3 del Anexo) **no existe para A1**: AS-E4 solo registra horas reales del módulo comercial (38 h). PENDIENTE (equipo): declarar la excepción o completar la tabla con horas reales y marcarla como retrospectiva |
+| Análisis de impacto y estimación de esfuerzo de la ampliación, **antes del primer commit de implementación** | **Excepción declarada en A1:** no hubo estimación previa ni registro de horas (primer commit de `features/plan` el 17-nov a las 21:52; ADR-034 en el repositorio el 22-nov). La tabla 8.3 de abajo es **retrospectiva** y no permite contrastar estimado con real. B2 sí registró impacto y estimación antes de implementar lo que faltaba (`b2-impacto-y-escenario.md`) |
 | ADR de la ampliación (plantilla 8.1) | A1: ADR-034 y ADR-035 (Aceptados); A4: ADR-010 y ADR-017 (Aceptados); B2: ADR-012, ADR-031 y ADR-046 (Aceptados); B3: ADR-027, ADR-041 y ADR-042 (Aceptados) |
-| Escenarios EC-07 a EC-13 del Anexo, refinados (plantilla 8.2) | **Conflicto de numeración:** el Anexo continúa la numeración de la guía (EC-07 a EC-13), pero el proyecto ya usa EC-07 (fiabilidad del registro sin conexión), EC-08 (seguridad y privacidad) y EC-09 (avisos) para escenarios propios. La correspondencia se documenta abajo; **decisión del equipo:** renombrar los del Anexo (por ejemplo, «Anexo-EC-07») o registrarlos como escenarios nuevos |
+| Escenarios del Anexo (plantilla 8.2) | **Decisión del equipo (29-nov):** los del Anexo se nombran con prefijo, **Anexo-EC-07 a Anexo-EC-13**; EC-07 a EC-09 sin prefijo siguen siendo los escenarios propios del proyecto. La correspondencia está abajo |
 | Integración en los entregables 5 y 6 y en el documento resumen | Este documento alimenta AS-E5, AS-E6, MC-E5, MC-E6 y DR-1 (subsección de la ampliación) |
 
 ### Correspondencia de escenarios
 
 | Escenario del Anexo | Opción | Equivalente en Valora | Estado |
 | --- | --- | --- | --- |
-| EC-07 (canasta, 200 usuarios, p95 ≤ 3 s) | A1 | No hay equivalente registrado | Sin medir |
-| EC-10 (5 precios sin señal) | A4 | EC-07 de Valora (50 reportes, más exigente) | Cumple (50 de 50, 0 duplicados, p95 0,8 s) |
-| EC-12 (el pipeline bloquea un cambio roto) | B2 | Bloqueo 2 de 2 (PR #314 y #315) y staging en 63 s | Cumple |
-| EC-13 (500 precios por la API con SIPSA caída) | B3 | Ninguno | Sin medir |
+| Anexo-EC-07 (canasta, 200 usuarios, p95 ≤ 3 s) | A1 | No hay equivalente registrado | Sin medir |
+| Anexo-EC-10 (5 precios sin señal) | A4 | EC-07 de Valora (50 reportes, más exigente) | Cumple (50 de 50, 0 duplicados, p95 0,8 s) |
+| Anexo-EC-12 (el pipeline bloquea un cambio roto) | B2 | Bloqueo 2 de 2 (PR #314 y #315) y staging en 63 s | Cumple |
+| Anexo-EC-13 (500 precios por la API con SIPSA caída) | B3 | Ninguno | Sin medir |
 
-## 9. Qué debe decidir o completar el equipo
+### Esfuerzo de A1 (plantilla 8.3, retrospectiva)
 
-1. Qué opción por bloque se declara como la del Anexo (A1 o A4; B2 o B3) y cuál queda como trabajo adicional.
-2. Qué decir sobre B3: documentarla como «no alcanzó el mínimo» con la causa y la decisión de la sección 7.
-3. Evidencia de la prueba de una canasta de 20 productos (A1; el equipo informa que funciona): enlazar captura o prueba E2E; no hace falta implementar un tope.
-4. La tabla de esfuerzo estimado y real de la ampliación (plantilla 8.3) o la excepción documentada.
-5. El nombre de los escenarios del Anexo frente a EC-07 a EC-09 del proyecto.
-6. El plazo de conservación de un registro no sincronizado (A4).
-7. Si se mide EC-07 del Anexo (carga de canastas) antes de la sustentación o se declara como no medido. EC-12 ya está medido.
+No hubo estimación antes de construir ni se registraron horas. Lo que sigue se reconstruyó el 29-nov-2026 del historial de `Sistema_valora_F` (`main`, commits sin fusión desde el 17-nov). La columna «horas entre commits» suma el tiempo entre commits separados por 60 minutos o menos: es una **cota inferior aproximada**, no horas trabajadas (no cuenta el diseño, la lectura ni el trabajo antes del primer commit de cada sesión).
+
+| Componente | Tipo de cambio | Esfuerzo estimado (h) | Esfuerzo real (h) | Commits, días y sesiones | Horas entre commits (aprox.) |
+| --- | --- | --- | --- | --- | --- |
+| Reglas de reparto y recomendación (`features/plan`) | nuevo | No hubo | No registrado | 7, 3 y 3 | 1,4 |
+| Pantallas y plan guardado (`features/plan`, incluye las reglas) | nuevo | No hubo | No registrado | 22, 7 y 8 | 4,5 |
+| Canasta (`features/basket`) | modificado | No hubo | No registrado | 22, 6 y 13 | 2,8 |
+| Pruebas de extremo a extremo (canasta, plan y listas) | nuevo | No hubo | No registrado | 15, 5 y 8 | 2,1 |
+| Backend | sin cambio (ADR-034) | No hubo | No registrado | — | — |
+| **Total de A1 (sin repetir commits)** | | **No hubo** | **No registrado** | **45, 8 y 15** (17 al 27-nov) | **6,9** |
+
+Las filas se solapan (un commit puede tocar varios componentes), así que no suman el total.
+
+## 9. Decisiones tomadas y pendientes
+
+**Decidido el 29-nov-2026:** opciones declaradas A1, A4 y B2; B3 intentada y no lograda por bloqueos externos; escenarios del Anexo con prefijo «Anexo-»; excepción de estimación en A1 con tabla retrospectiva; MC-E6 aprobado; ADR-046 aceptado.
+
+**PENDIENTE (equipo):**
+
+1. Enlazar la evidencia de la prueba manual de una canasta de 20 productos (A1): no hay prueba automatizada con 20 productos en la canasta.
+2. Enlazar la evidencia o captura del límite de Vercel que impidió la prueba de carga de A1.
+3. Decidir si A4 necesita un plazo máximo de conservación de un registro no sincronizado; hoy no existe (sección 4).
+4. Opcional: correr un k6 de canasta en local (Anexo-EC-07) o declararlo sin medir.
 
 ## 10. Fuentes
 

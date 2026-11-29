@@ -2,7 +2,7 @@
 
 - **Estado:** Aceptado (confirmación del equipo: 2026-11-28; revisión sin cambios, fecha de reunión no informada)
 - **Fecha:** 2026-11-23
-- **Fecha de aceptación:** 2026-11-25 (fecha de la decisión registrada en la base ADRs de Notion)
+- **Fecha de aceptación:** 2026-11-28 (confirmación del equipo, según el estado de esta ficha)
 - **Responsables:** integrante que dirige el backend; revisión del equipo confirmada, sin cambios a la decisión (fecha de reunión no informada).
 - **Escenarios relacionados:** EC-08 (privacidad)
 - **Requisitos relacionados:** Ley 1581 de 2012, ADR-013 (privacidad por diseño), ADR-029 (verificación de correo y `EmailSender`), ADR-033 (restablecer contraseña)

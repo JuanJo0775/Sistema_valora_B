@@ -2,7 +2,7 @@
 
 - **Estado:** Aceptado (confirmación del equipo: 2026-11-28; revisión con el docente sin cambios, fecha no informada)
 - **Fecha:** 2026-11-25
-- **Fecha de aceptación:** 2026-11-24 (fecha de la decisión registrada en la base ADRs de Notion)
+- **Fecha de aceptación:** 2026-11-28 (confirmación del equipo, según el estado de esta ficha)
 - **Responsables:** equipo de backend; revisión con el docente confirmada por el equipo, sin cambios a la decisión (fecha de reunión no informada).
 - **Escenarios relacionados:** EC-05 (evolución sin rediseñar el núcleo), EC-06 (fuente visible), EC-08 (privacidad)
 - **Requisitos relacionados:** RF-014 (siembra y referencias), ADR-011 (datos iniciales), ADR-009 (neutralidad), ADR-042 (precio en línea separado), grill y contrato en `docs/decisiones/olimpica-vtex/`

@@ -61,16 +61,16 @@ Dos hallazgos de método importan tanto como las cifras: un resultado reportado 
 
 ### 4. Ampliación del Corte 3 (Anexo 1)
 
-El Anexo 1 pidió elegir una opción por bloque y aplicarla con su mínimo exigible. El equipo trabajó cuatro (A1, A4, B2, B3); el detalle y las brechas están en `anexo-1-ampliacion-corte3.md`.
+El Anexo 1 pidió elegir una opción por bloque y aplicarla con su mínimo exigible. El equipo trabajó cuatro (A1, A4, B2, B3) y declara como suyas **A1, A4 y B2** (dos del bloque A y una del B; el Anexo pide una por bloque); el detalle y las brechas están en `anexo-1-ampliacion-corte3.md`.
 
 **Tabla 3. Opciones aplicadas y estado frente al mínimo**
 
 | Opción | Estado | Evidencia principal | Brecha principal |
 | --- | --- | --- | --- |
-| A1 Canasta comparada | Cumple el mínimo | ADR-034 y ADR-035; reparto exacto en 1, 2 o 3 tiendas; al menos 82 pruebas unitarias en cuatro archivos de `features/plan` y `basket` | EC-07 del Anexo sin medir en producción por los límites de los planes gratuitos de Render y Vercel (ADR-031) |
+| A1 Canasta comparada | Cumple el mínimo | ADR-034 y ADR-035; reparto exacto en 1, 2 o 3 tiendas; al menos 82 pruebas unitarias en cuatro archivos de `features/plan` y `basket` | Anexo-EC-07 sin medir en producción por los límites de los planes gratuitos de Render y Vercel (ADR-031) |
 | A4 Registro sin conexión | Cumple | EC-07 de Valora: 50 de 50, 0 duplicados, p95 0,8 s | Construida en el Corte 2; segundo plano en iPhone sin probar |
 | B2 Entrega continua | Cumple el mínimo (29-nov) | CI con quality gate y escaneo de la imagen (Trivy); staging automático con prueba de humo; aprobación manual a producción; reversa documentada; ADR-046; EC-12: 2 de 2 cambios defectuosos bloqueados y un cambio válido en staging en 63 s; reversa en 24 s | Una sola medida de cada tiempo; reversa de producción sin medir |
-| B3 Integración externa | No alcanza el mínimo | Carga oficial por archivo (ADR-027), SIPSA como referencia aparte, VTEX evaluada y cerrada (ADR-041) | Sin fuente externa autorizada (términos legales de los comercios, sin API pública; ADR-041) no hubo ingesta ni Circuit Breaker; tampoco gateway, credenciales por comercio ni vista ArchiMate |
+| B3 Integración externa | Intentada; no alcanza el mínimo por bloqueos externos | Carga oficial por archivo (ADR-027), SIPSA como referencia aparte, VTEX evaluada y cerrada (ADR-041) | Sin fuente externa autorizada (términos legales de los comercios, sin API pública; ADR-041) no hubo ingesta ni Circuit Breaker; tampoco gateway, credenciales por comercio ni vista ArchiMate |
 
 **Decisión de diseño de A1.** El plan consulta la comparación por municipio, con una URL idéntica para todas las personas, y calcula la cercanía en el dispositivo (ADR-035). Así aprovecha la caché pública de 60 s definida tras la suspensión del 17-nov (ADR-031) y la ubicación nunca sale del teléfono (EC-08). Las promociones no entran al total (ADR-026).
 
